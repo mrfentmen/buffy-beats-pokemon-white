@@ -58,6 +58,7 @@ first Hall of Fame. Alder is an optional stretch goal only.
 - **Only Cut is required for the main story** (one tree in the Dreamyard). Surf, Fly, Strength are optional
   convenience or optional areas. Do not waste team slots on extra HMs unless useful (Swanna learns Surf + Fly).
 - After the Dreamyard episode you get the **C-Gear**. It stays on the bottom screen. Use **X** for the menu.
+- When the game asks **"Launch C-Gear communications?"**, answer **No**. Single-player does not need wireless.
 - The **Xtransceiver** is a Key Item from Mom. Story calls come automatically. Ignore manual use.
 
 ## 5. Saving and free healing
@@ -89,12 +90,13 @@ first Hall of Fame. Alder is an optional stretch goal only.
   Run next to grass, wait for a shake, step in. Do not use Repel if you want Audino.
 - White-exclusive **Petilil** (Pinwheel Forest interior, Lv 14–17) evolves with a **Sun Stone**. One Sun Stone
   is in Nimbasa City, top floor of the building north of the Pokémon Center (talk to the man with blue hair).
-  Another is in Relic Castle B4F (story visit). Use the Sun Stone on Petilil after it learns Sleep Powder and
-  Giga Drain; Lilligant learns **Quiver Dance at Lv 28**.
-- **Tepig line**: Tepig -> **Pignite at Lv 17** (learns Arm Thrust at 17, Smog 20, Rollout 23? / Take Down,
-  Heat Crash at 31 as Emboar line; Pignite -> **Emboar at Lv 36**; Flamethrower Lv 43, Head Smash Lv 50,
-  Flare Blitz Lv 62. Hammer Arm is a level-1 move on Emboar — use the Move Reminder if it did not come on
-  evolution.) Tepig learns Ember at Lv 7, Flame Charge at Lv 15, Rollout at Lv 21, Heat Crash at Lv 27 (Tepig).
+  Another is in Relic Castle B4F (story visit). Petilil learns **Sleep Powder at Lv 10** and **Giga Drain at
+  Lv 26**. Use the Sun Stone at Lv 26–27 so Lilligant learns **Quiver Dance at Lv 28**.
+- **Tepig line**: Tepig learns Ember Lv 7, Flame Charge Lv 15, Smog Lv 19, Rollout Lv 21, Take Down Lv 25,
+  Heat Crash Lv 27. Tepig -> **Pignite at Lv 17** (Flame Charge 15, Arm Thrust 17, Smog 20, Rollout 23,
+  Take Down 28, Heat Crash 31). Pignite -> **Emboar at Lv 36**; Emboar learns Flamethrower Lv 43, Head Smash
+  Lv 50, Roar Lv 55, Flare Blitz Lv 62. **Hammer Arm** is a level-1 Emboar move — use the Move Reminder if
+  it did not come on evolution.
 - Key pre-League TMs (all reusable):
   - **TM83 Work Up** — Striaton Gym reward.
   - **TM67 Retaliate** — Nacrene Gym reward.
@@ -106,17 +108,21 @@ first Hall of Fame. Alder is an optional stretch goal only.
   - **TM82 Dragon Tail** — Opelucid Gym reward.
   - **TM28 Dig** — Route 4 (needed for Krokorok/Sandile vs Elesa).
   - **TM39 Rock Tomb** — Desert Resort (south-west corner; good vs Elesa's Emolga).
-  - **TM41 Torment**, **TM46 Thief**, **TM47 Low Sweep** — Route 4 / Wellspring Cave.
+  - **TM41 Torment** — Route 4. **TM46 Thief** and **TM47 Low Sweep** — Wellspring Cave.
   - **TM27 Return** — Nimbasa City PokéMart, $10,000 (strong Normal move with high friendship).
-  - **TM80 Rock Slide** — Mistralton Cave.
+  - **TM80 Rock Slide** — Mistralton Cave (needs **Surf + Strength**; Surf comes from Alder in Stage G, so it
+    cannot help against Skyla). **Dusk Stone** (Lampent -> Chandelure) is also in Mistralton Cave.
   - **TM84 Poison Jab** — Route 6. **TM86 Grass Knot** — Pinwheel Forest. **TM22 Solar Beam** — Pinwheel Forest.
-  - **TM30 Shadow Ball** — Relic Castle. **TM31 Brick Break** — Icirrus City. **TM43 Flame Charge** — Tubeline Bridge.
+  - **TM30 Shadow Ball** — Relic Castle B2F (during the story visit). **TM31 Brick Break** — Icirrus City.
+    **TM43 Flame Charge** — Tubeline Bridge.
   - **TM36 Sludge Bomb** — Route 8. **TM42 Facade** — Route 8.
   - **TM40 Aerial Ace** — Mistralton City runway (after Skyla).
   - **TM02 Dragon Claw** — Victory Road 3F. **TM12 Taunt** — Victory Road.
   - **TM14 Blizzard** ($70,000), **TM25 Thunder** ($70,000), **TM38 Fire Blast** ($70,000) — Icirrus PokéMart.
     Money is tight; only buy if needed. **TM13 Ice Beam** and **TM24 Thunderbolt** are post-game only
     (Giant Chasm / P2 Laboratory). Use Vanillish's level-up Ice Beam (Lv 36) instead.
+  - **Seven Sages gifts are post-game only**: TM75 Swords Dance (Dreamyard), TM01 Hone Claws (Cold Storage),
+    and the other Sage TMs are not available before the Hall of Fame. Do not plan around them.
 - **Master Ball**: Professor Juniper gives it at the north gate of Opelucid City after the 8th badge. Save it
   for Zekrom (guaranteed catch) unless you want to use Ultra/Dusk Balls and retry.
 

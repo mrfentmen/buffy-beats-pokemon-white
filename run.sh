@@ -26,4 +26,5 @@ if [ ! -f "$JAR" ]; then
 fi
 export DECISION_BACKEND=mcp
 export MCP_PORT="${MCP_PORT:-3333}"
-exec "$JAVA" -jar "$JAR" "$ROM"
+# JAVA_OPTS is optional (for example: JAVA_OPTS="-Duser.home=/tmp/test-home").
+exec "$JAVA" ${JAVA_OPTS:-} -jar "$JAR" "$ROM"

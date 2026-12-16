@@ -19,7 +19,7 @@ and [notes/NOTES.md](notes/NOTES.md) for in-game notes.
   - `act` sends raw buttons, holds, waits or touch taps and returns the new screens and which screen changed.
   - `screenshot` returns the two screens only.
 - The agent talks to the server with `tools/mcp_client.py` (Python stdlib only). Images are saved under `tools/.mcp_images/`.
-- `tools/ocr.py` reads text from the saved screens with macOS Vision (on-device, optional).
+- `tools/ocr.py` reads text from the saved screens with macOS Vision (on-device, optional). It needs `pillow` and `pyobjc-framework-Vision`; on this Mac the existing local little-brother venv has both.
 - Emulator: DeSmuME libretro core (downloaded by the app into `~/.ai-plays-online/cores/`).
 - App data folder: `~/.ai-plays-online/` (cores, saves, run logs).
 
@@ -50,7 +50,7 @@ and [notes/NOTES.md](notes/NOTES.md) for in-game notes.
 ## Setup (to reproduce)
 
 1. Install Java 21 (Temurin 21 or Homebrew `openjdk@21`).
-2. Build the patched app: `./tools/build_app.sh`. It writes `tools/app/ai-plays-online-screen-mcp.jar`.
+2. Build the patched app: `./tools/build_app.sh`. It clones the tested upstream commit `266fae4ebf971f13274070f453e860d65b642f5c`, applies the patch, and writes `tools/app/ai-plays-online-screen-mcp.jar`.
 3. Put your own legally dumped Pokémon White ROM at `rom/white.nds`.
 4. Run `./run.sh rom/white.nds`. First launch downloads the DeSmuME core.
 5. Talk MCP over `http://127.0.0.1:3333/mcp`: `python3 tools/mcp_client.py init`, then `call get_state '{}'`.

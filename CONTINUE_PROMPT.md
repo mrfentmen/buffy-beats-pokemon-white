@@ -14,12 +14,15 @@ Continue the Pokémon White AI challenge. Work in `/Users/test/Desktop/pokemon-w
    tools: `get_state`, `act`, `screenshot`). If port 3333 is down, build the patched app with `tools/build_app.sh`.
 4. Play only through the MCP tools. No cheats, no RAM edits, no save edits, no save-state rewinds.
    `python3 tools/mcp_client.py call get_state '{}'` saves both screens to `tools/.mcp_images/`.
-   `python3 tools/ocr.py tools/.mcp_images/get_state_top.png` reads the text.
+   OCR: `tools/ocr.py` needs Pillow + pyobjc-framework-Vision. On this Mac system `python3` has no Vision;
+   run it with the local venv: `"/Users/test/Desktop/little-brother/neural networks/pokemon black neural network/venv/bin/python" tools/ocr.py tools/.mcp_images/get_state_top.png`
+   (or `python3 -m pip install pillow pyobjc-framework-Vision` once).
    `act` takes `{"action":"press_a"}` or `{"action":{"type":"press","button":"x","hold":8}}` or
    `{"action":{"type":"touch","x":128,"y":80}}`; optional `then` chain (max 8) and `reasoning`.
    - Dialogue: send one `press_a` per `act` call and check the screen. Fast press chains can be dropped.
    - Walking: `hold_up/down/left/right` chains work.
    - Menu: X. Battle: touch FIGHT (128,80), then move slot 1 (64,60) or slot 2 (192,60).
+   - C-Gear prompt "Launch C-Gear communications?": answer No.
    - Save: X -> SAVE (touch 192,92) -> YES (touch 232,60), then `wait_long` x8 until `Saving...` is gone.
    - Follow `docs/BEAT_PLAN.md` for the route, catches, team, and boss counters.
    Update `notes/NOTES.md` as you play. Save in-game often and after each badge copy the save to `evidence/`.

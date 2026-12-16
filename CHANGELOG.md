@@ -18,8 +18,8 @@ update "Current status" below.** Keep it short: date, done, next. The in-game no
   MCP on `http://127.0.0.1:3333/mcp`; app data in `~/.ai-plays-online/`; save `~/.ai-plays-online/saves/white.dsv`
   (last save backup: `evidence/save-2026-12-16-0231.dsv`, from the bedroom before leaving the house).
 - **Game:** player `AAAAAAA`, Tepig Lv 6 (Tackle, Tail Whip; Ember at Lv 7), Nuvema Town outside the player's
-  house, 0 badges. Mom healed Tepig and gave the Xtransceiver. Progress after the last in-game save is not
-  saved yet — save soon.
+  house, 0 badges. Got the Xtransceiver from Mom. Progress after the last in-game save is not saved yet —
+  save soon.
 - **Next step:** follow Bianca into her house on the west/south-west side of town (required father scene),
   then go to Professor Juniper's lab (north-west) for the Pokédex and Town Map. Then Route 1 (5 Poké Balls),
   Accumula Town, Striaton City, Dreamyard (Pansage), Striaton Gym (Cress) for badge 1.
@@ -45,6 +45,19 @@ update "Current status" below.** Keep it short: date, done, next. The in-game no
 App data folder (outside project): `~/.ai-plays-online/` — cores, saves, run logs.
 
 ## Log (newest first)
+
+### 2026-12-16 — Audit fixes: docs corrected, OCR CLI restored, build pinned, run.sh tested
+- Fixed docs: removed post-game Seven Sages TMs (TM75 Swords Dance, TM01 Hone Claws) from pre-League plans;
+  TM80 Rock Slide and Dusk Stone are in Mistralton Cave and need Surf + Strength; TM30 Shadow Ball is Relic
+  Castle B2F; Twist Mountain has Cubchoo/Cryogonal (Beartic is in Dragonspiral Tower); corrected Pignite and
+  Petilil level-up details; added gym puzzle quick answers for all 8 gyms; noted the C-Gear prompt answer (No)
+  and the two Dreamyard Grunts.
+- Restored `tools/ocr.py` as a working CLI (it had been overwritten by a library copy without a `__main__`).
+- `tools/build_app.sh` now pins the tested ai-plays-online commit `266fae4ebf971f13274070f453e860d65b642f5c`.
+- Tested `./run.sh` with the packaged jar on port 3334 with a temporary home: MCP returned HTTP 200 and the log
+  showed the screen game loaded. Live app on port 3333 was not touched.
+- Removed unobserved claims ("Mom healed Tepig", play time after last save) from notes/changelog.
+- Next step unchanged: follow Bianca to her house, then the lab.
 
 ### 2026-12-16 — Research, game info, beat plan docs
 - Gathered facts on Pokémon White: controls, UI, saving, free healing, shops, Exp. Share/Lucky Egg/Audino,

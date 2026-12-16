@@ -13,6 +13,7 @@ sources.
 - Dialogue: send **one `press_a` per `act` call** (or a short chain with `wait` between presses) and check the
   screen. Fast chains of `press_a` can be dropped. Walking uses `hold_*` actions and works in chains.
 - Menus: open with **X**. Battle: touch FIGHT (128,80), then move slot 1 (64,60) or slot 2 (192,60).
+- When the game asks **"Launch C-Gear communications?"**, answer **No**.
 - Save in-game often: X -> SAVE -> YES, then wait with `wait_long` ×8 until `Saving...` is gone (bottom screen
   back to C-Gear/overworld). Copy `~/.ai-plays-online/saves/white.dsv` to `evidence/` after each badge and
   before the League.
@@ -22,7 +23,7 @@ sources.
 
 ## 1. Current position (2026-12-16)
 
-- Just left the player's house in **Nuvema Town**. Mom healed Tepig and gave the **Xtransceiver**.
+- Just left the player's house in **Nuvema Town**. Got the **Xtransceiver** from Mom.
 - Party: **Tepig Lv 6** (Tackle, Tail Whip; learns Ember at 7 today). Money $500. 0 badges.
 - Bianca walked toward her house on the left/south-west. **Next action: follow Bianca into her house** and
   trigger the talk with her father (required before the lab), then go to **Professor Juniper's lab**
@@ -35,11 +36,11 @@ Type coverage goal: cover Tepig/Emboar's weaknesses (Water, Ground, Flying, Psyc
 | Role | Pokémon | Where / when | Key moves | Beats |
 |---|---|---|---|---|
 | Fire/Fighting starter | **Emboar** (Tepig -> Pignite 17 -> Emboar 36) | Start | Flame Charge, Arm Thrust / Brick Break, Rollout/Heat Crash, Flamethrower (43), Flare Blitz (62); Hammer Arm via Move Reminder | Burgh, Brycen, Grimsley, Lenora, N's Klinklang/Zoroark/Vanilluxe, Ghetsis Bisharp/Hydreigon |
-| Grass special | **Lilligant** (Petilil + Sun Stone) | Catch Petilil Lv 14–17 in Pinwheel Forest interior (after Lenora); Sun Stone from Nimbasa City (top floor, building north of Pokémon Center) | Sleep Powder, Giga Drain, Quiver Dance (Lv 28), Petal Dance (46), Leech Seed/Synthesis; TM86 Grass Knot | Clay, N's Carracosta, Ghetsis Seismitoad, Marshal (with Quiver Dance) |
+| Grass special | **Lilligant** (Petilil + Sun Stone) | Catch Petilil Lv 14–17 in Pinwheel Forest interior (after Lenora); Sun Stone from Nimbasa City (top floor, building north of Pokémon Center). Petilil learns Sleep Powder 10, Giga Drain 26; use the Sun Stone at Lv 26–27 | Sleep Powder, Giga Drain, Quiver Dance (Lv 28), Petal Dance (46), Leech Seed/Synthesis; TM86 Grass Knot | Clay, N's Carracosta, Ghetsis Seismitoad, Marshal (with Quiver Dance) |
 | Ground/Dark | **Krookodile** (Sandile -> Krokorok 29 -> Krookodile 40) | Catch Sandile Lv 15–18 on Route 4 or Lv 19–22 in Desert Resort | Crunch, Dig (level/TM28 Route 4), Rock Slide (TM80) or Rock Tomb (TM39), Bulldoze (TM78), Brick Break | Elesa, Shauntal, Caitlin, N's Reshiram (Rock/Dig), Ghetsis Cofagrigus/Bisharp |
-| Ice special | **Vanillish -> Vanilluxe** (Vanillite 20–23 Cold Storage; Vanillish 35; Vanilluxe 47) | Catch Vanillite in Cold Storage (Driftveil) | **Ice Beam (Lv 36)**, Icy Wind/Avalanche, Ice Shard? Mirror Shot, Blizzard at 53; TM79 Frost Breath | Skyla, Iris (all dragons), N's Archeops, Ghetsis Hydreigon |
+| Ice special | **Vanillish -> Vanilluxe** (Vanillite 20–23 Cold Storage; Vanillish 35; Vanilluxe 47) | Catch Vanillite in Cold Storage (Driftveil) | **Ice Beam (Lv 36)**, Icy Wind, Avalanche, Mirror Shot, Blizzard at 53; TM79 Frost Breath | Skyla, Iris (all dragons), N's Archeops, Ghetsis Hydreigon |
 | Electric/Bug | **Galvantula** (Joltik -> Galvantula 36) | Catch Joltik Lv 24–27 in Chargestone Cave | Electro Ball (29), Thunder Wave, Sucker Punch (46), Struggle Bug TM76; Discharge 54 / Bug Buzz 60 if trained; TM25 Thunder ($70k, Icirrus) optional | Skyla, Shauntal's Jellicent, Ghetsis Seismitoad/Hydreigon (Bug move if available) |
-| Ghost/Fire special | **Chandelure** (Litwick -> Lampent 41 -> Chandelure with Dusk Stone if found) | Catch Litwick Lv 26–29 in Celestial Tower (before Skyla) | Shadow Ball, Hex, Flame Burst/Will-O-Wisp; TM30 Shadow Ball if needed; Fire moves | Caitlin, Shauntal, Burgh, Brycen, Ghetsis Cofagrigus/Bisharp/Eelektross |
+| Ghost/Fire special | **Chandelure** (Litwick -> Lampent 41 -> Chandelure with Dusk Stone in Mistralton Cave, needs Surf + Strength; Lampent works if no stone) | Catch Litwick Lv 26–29 in Celestial Tower (before Skyla) | Shadow Ball, Hex, Flame Burst/Will-O-Wisp; TM30 Shadow Ball (Relic Castle B2F) if needed; Fire moves | Caitlin, Shauntal, Burgh, Brycen, Ghetsis Cofagrigus/Bisharp/Eelektross |
 
 Helpers / rotation:
 - **Pansage** (gift, Lv 10, Dreamyard, before Striaton Gym): beats Cress's Panpour. Keep as backup or rotate.
@@ -47,10 +48,23 @@ Helpers / rotation:
 - **Swanna** (Ducklett Lv 22–25 on Driftveil Drawbridge shadows; evolves 35): Water/Flying HM helper (Surf, Fly)
   and strong vs Ground/Fighting. Swap it in for HM travel or when a Water/Flying attacker helps; its Ice/Flying
   coverage is useful, but it is frail (4× weak to Electric).
-- **Beartic / Cryogonal** (Twist Mountain, Lv 28–37): extra Ice options for Iris if Vanillish is behind.
+- **Cryogonal** (Twist Mountain, Lv 28–31) or **Cubchoo** (Twist Mountain, Lv 28, evolves to Beartic at 37); wild **Beartic** is in Dragonspiral Tower (Lv 33). Extra Ice options for Iris if Vanillish is behind.
 - Keep party size 5–6 with open PC space. Use Exp. Share/Lucky Egg on new catches.
 
 ## 3. Stage-by-stage plan
+
+### Gym puzzle quick answers
+
+| Gym | Puzzle answer |
+|---|---|
+| Striaton | Stand on the type panel that beats the shown type. For Cress (Water): stand on the Grass panel. |
+| Nacrene | Library puzzle: read the books/examine the shelves in order; the last bookcase has the hidden switch that opens the stairs. |
+| Castelia | Honey maze: walk through the honey, press the floor switches, and check the Harlequins hiding under the floor to open the path to Burgh. |
+| Nimbasa | Roller-coaster: press the track switches at junctions to change direction; pick the path that reaches Elesa. |
+| Driftveil | Lift maze: use the lifts and switches to reach the key lift (the one near the traffic cone), then ride it down to Clay. |
+| Mistralton | Cannon maze: use the cannons to cross gaps; pick the cannon path that climbs to Skyla. |
+| Icirrus | Ice slide: slide across ice, step on colored switches to turn curved pieces, and use ramps to cross gaps. |
+| Opelucid | Dragon statues: hop on floor switches to move the dragon heads/arms and make a path north to Iris. |
 
 ### Stage A — Nuvema Town to Trio Badge (Striaton City)
 1. Follow Bianca into her house (west/south-west of player's house), watch her father scene. Required.
@@ -67,9 +81,10 @@ Helpers / rotation:
    that beats the shown type. Use Pansage (Vine Whip/Leech Seed? use its Grass moves) and Tepig; heal with
    Potions. Win **Trio Badge** and **TM83 Work Up**.
 8. Required afterwards: exit gym, Fennel gives **HM01 Cut**. Go east to **Dreamyard**, cut the tree, beat the
-   two Plasma Grunts, watch Munna/Musharna and get Dream Mist. Return to Fennel: get the **C-Gear** and
-   **TM75 Swords Dance** (Sage gift in Dreamyard). Route 3 opens.
-   Note: the C-Gear now sits on the bottom screen; use X for menus.
+   two Plasma Grunts (consecutive single battles: Patrat Lv 10, then Purrloin Lv 10; save first), watch
+   Munna/Musharna and get Dream Mist. Return to Fennel: get the **C-Gear**. Route 3 opens.
+   Note: the C-Gear now sits on the bottom screen; use X for menus. When it asks "Launch C-Gear
+   communications?", answer No. (The Sage's TM75 Swords Dance gift in Dreamyard is post-game only.)
 
 ### Stage B — Basic Badge (Nacrene City)
 1. **Route 3**: Cheren battle (Lv 12/14); Day Care/Preschooler area; **Wellspring Cave** stolen-Pokémon
@@ -119,8 +134,9 @@ Helpers / rotation:
 1. **Route 5**: Cheren battle; Alder introduction; mandatory **Double Battle with Cheren vs two Preschoolers**
    (save first). Optional: catch Solosis (White-only) or Trubbish; TM43 Flame Charge is later (Tubeline Bridge).
 2. **Driftveil City**: Team Plasma escapes to **Cold Storage**. Clear eight Grunts with Cheren. In Cold
-   Storage catch **Vanillite Lv 20–23** (also give Exp. Share/Lucky Egg), and pick up TM01 Hone Claws from
-   the Sage. Cross **Driftveil Drawbridge** shadows to catch **Ducklett Lv 22–25** for Swanna (if using it).
+   Storage catch **Vanillite Lv 20–23** (also give Exp. Share/Lucky Egg). Cross **Driftveil Drawbridge**
+   shadows to catch **Ducklett Lv 22–25** for Swanna (if using it). (Cold Storage's TM01 Hone Claws gift from
+   the Sage is post-game only.)
 3. **Driftveil Gym (Clay, Ground)**: Krokorok Lv 29, Palpitoad Lv 29, Excadrill Lv 31. Use **Lilligant**
    (Quiver Dance + Giga Drain; keep HP high; watch Excadrill Rock Slide) or Swanna/Water moves. Aim Lv 29–31.
    Win **Quake Badge** (TM78 Bulldoze comes later from Clay at Chargestone Cave entrance).
@@ -135,20 +151,23 @@ Helpers / rotation:
    Lv 36 (learns **Ice Beam**). Joltik to 36 for Galvantula; Ducklett to 35 for Swanna if used.
 3. **Mistralton Gym (Skyla, Flying)**: Swoobat Lv 33, Unfezant Lv 33, Swanna Lv 35. Use **Galvantula**
    (Electro Ball/Thunder Wave/Struggle Bug) and **Vanillish** (Ice Beam 2× on Swoobat/Unfezant; neutral on
-   Swanna), plus Krokorok's Rock Slide/Rock Tomb. Win **Jet Badge** and **TM62 Acrobatics**. N appears outside.
+   Swanna), plus Krokorok's **TM39 Rock Tomb** (from the Desert Resort). TM80 Rock Slide is in Mistralton Cave
+   and needs Surf + Strength (Surf comes from Alder in Stage G), so it cannot help here. Win **Jet Badge**
+   and **TM62 Acrobatics**. N appears outside.
 4. From here, buy TMs sparingly; Icirrus PokéMart sells Blizzard/Thunder/Fire Blast for $70,000 each if rich.
 
 ### Stage G — Freeze Badge (Icirrus City)
 1. **Route 7** -> **Twist Mountain**: Cheren battle at the entrance (Lv 33s/35); Alder gives **HM03 Surf**.
    Traverse Twist Mountain to **Icirrus City**. Optional: catch Cryogonal (Twist Mountain, Lv 28–31) or
-   Cubchoo/Beartic as extra Ice types.
+   Cubchoo (Twist Mountain, Lv 28, evolves to Beartic at 37) as extra Ice types.
 2. **Icirrus Gym (Brycen, Ice)**: Vanillish Lv 37, Cryogonal Lv 37, Beartic Lv 39. Use **Emboar** (Flame
    Charge, Arm Thrust, Brick Break TM31 from Icirrus) and **Lampent/Chandelure** (Fire moves). Watch
    Beartic's Icicle Crash and Cryogonal's Reflect. Aim Lv 37–39. Win **Freeze Badge** and **TM79 Frost Breath**.
 3. Story after badge: Shadow Triad sends you to **Dragonspiral Tower**; climb with Cheren/Brycen, beat Plasma
-   Grunts, reach the top. In White, N awakens **Reshiram** and leaves. Optional: catch Beartic there.
+   Grunts, reach the top. In White, N awakens **Reshiram** and leaves. Optional: catch Beartic (Lv 33) there.
 4. Return to **Relic Castle** (B1F–B5F now open): beat Ryoku and Grunts; grab the **Sun Stone** (B4F) if
-   missed and TM30 Shadow Ball. Then go to **Nacrene Museum**: Lenora gives the **Dark Stone** (required).
+   missed and **TM30 Shadow Ball** (B2F). Then go to **Nacrene Museum**: Lenora gives the **Dark Stone**
+   (required).
 5. **Route 8** -> **Moor of Icirrus** (Strength optional) -> **Tubeline Bridge**: Bianca battle; Ghetsis
    confronts you; TM43 Flame Charge on the bridge -> **Route 9** -> **Opelucid City**.
 

@@ -5,14 +5,14 @@
 - Badges: 0 / 8
 - Location: Nuvema Town, outside the player's house (after Mom's talk)
 - Last in-game save: bedroom, Nuvema Town (backup `evidence/save-2026-12-16-0231.dsv`)
-- Play time: about 0:07
+- Play time at last save: 0:06
 
 ## Team
 - Tepig (Lv 6, moves: Tackle, Tail Whip; learns Ember at Lv 7)
 
 ## Progress
 - Beat Bianca (Snivy) and Cheren (Oshawott) with Tepig.
-- Left the bedroom and house. Talked to Mom and friends; Mom healed Tepig and gave the **Xtransceiver**.
+- Left the bedroom and house. Talked to Mom and friends; got the **Xtransceiver** from Mom.
 - Bianca walked west toward her house. Player is outside the player's house.
 
 ## Next objective
