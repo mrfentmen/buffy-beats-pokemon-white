@@ -3,6 +3,10 @@
 Goal: beat Pokémon White (USA, Europe) (NDSi Enhanced) from a new game. Enter the Hall of Fame.
 Keep proof so the run can be published.
 
+Detailed docs:
+- `docs/GAME_INFO.md` — game facts, controls, mechanics, items, TMs, missables, level curve, sources.
+- `docs/BEAT_PLAN.md` — team plan, stage-by-stage route, boss counters, story gate checklist.
+
 ## Tools
 
 - Java 21 (Homebrew `openjdk@21`).
@@ -17,6 +21,12 @@ Keep proof so the run can be published.
 - No save-state rewinds to win a battle. In-game saves only.
 - Everything is logged: app logs, notes, screenshots, save backups.
 
+## Win condition
+
+First Hall of Fame entry: **Elite Four -> N's Castle -> catch Zekrom -> beat N -> beat Ghetsis -> Hall of Fame
+and credits**. Alder is NOT fought on the first run; he is post-game only (after the Lv 71–73 Elite Four
+rematch). Alder is an optional stretch goal, not part of the mission target.
+
 ## Phases
 
 ### Phase 1 — Setup (done)
@@ -27,21 +37,29 @@ Keep proof so the run can be published.
 ### Phase 2 — Start the game (done)
 - New game, player name `AAAAAAA`, starter Tepig.
 - Beat Bianca (Snivy) and Cheren (Oshawott). Tepig grew to Lv 6.
-- Saved in-game in the bedroom, Nuvema Town.
+- Saved in-game in the bedroom, Nuvema Town. Left the house, got the Xtransceiver from Mom.
 
 ### Phase 3 — Play loop
 - Each turn: `get_state` -> decide -> `act` -> check screens/reports.
-- Save in-game often (X menu -> SAVE -> YES). Back up `~/.ai-plays-online/saves/white.dsv` after each badge.
-- Keep `notes/NOTES.md` current (places, team, badges, goals).
+- Read both screens. OCR helps, but trust the PNGs when OCR is empty.
+- Use one `press_a` per `act` call for dialogue; use `hold_*` chains for walking.
+- Save in-game often (X menu -> SAVE -> YES, then `wait_long` until `Saving...` is gone). Copy
+  `~/.ai-plays-online/saves/white.dsv` to `evidence/` after each badge.
+- Keep `notes/NOTES.md` and `CHANGELOG.md` current.
 
-### Phase 4 — Unova (8 badges)
-Order: Cilan/Chili/Cress (Striaton, Trio Badge) -> Lenora (Nacrene, Basic Badge) -> Burgh (Castelia, Insect Badge) ->
+### Phase 4 — Unova (8 badges) — see `docs/BEAT_PLAN.md` stages A–H
+Order: Cress (Striaton, Trio Badge) -> Lenora (Nacrene, Basic Badge) -> Burgh (Castelia, Insect Badge) ->
 Elesa (Nimbasa, Bolt Badge) -> Clay (Driftveil, Quake Badge) -> Skyla (Mistralton, Jet Badge) ->
-Brycen (Icirrus, Freeze Badge) -> Drayden/Iris (Opelucid, Legend Badge).
+Brycen (Icirrus, Freeze Badge) -> Iris (Opelucid, Legend Badge; Iris is White's leader).
+Team: Emboar, Lilligant, Krookodile, Vanillish/Vanilluxe, Galvantula, Chandelure/Lampent (+ Swanna helper).
 
 ### Phase 5 — League
-- Victory Road -> Elite Four (Shauntal, Grimsley, Caitlin, Marshal) -> Champion Alder -> N -> Ghetsis.
-- Enter the Hall of Fame and let the credits finish.
+- Victory Road -> Elite Four (Shauntal, Grimsley, Caitlin, Marshal; any order; Lv 48–50) ->
+  N's Castle -> catch Zekrom (Master Ball) -> N (Lv 50–52) -> Ghetsis (Lv 52–54; Hydreigon Lv 54) ->
+  Hall of Fame + credits. Collect the five N's Castle items before the throne room.
+
+### Phase 5B — Optional post-game stretch (only if user asks)
+- Elite Four rematch (6 each, Lv 71–73) -> Champion Alder (Lv 75–77) -> second Hall of Fame/credits.
 
 ### Phase 6 — Proof pack
 - `evidence/`: ROM hash, app + Java versions, milestone log, screenshots, final save backup, copy of run logs.

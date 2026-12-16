@@ -2,7 +2,12 @@
 
 An AI agent plays **Pokémon White (Nintendo DS)** from a new game and tries to enter the Hall of Fame.
 
-**Status: live run in progress.** See [CHANGELOG.md](CHANGELOG.md) for the latest state and [notes/NOTES.md](notes/NOTES.md) for in-game notes.
+**Status: run in progress (0 badges, Nuvema Town).** See [CHANGELOG.md](CHANGELOG.md) for the latest state
+and [notes/NOTES.md](notes/NOTES.md) for in-game notes.
+
+**Game research and plan:**
+- [docs/GAME_INFO.md](docs/GAME_INFO.md) — controls, saving, healing, shops, TMs, missables, level curve, boss teams, sources.
+- [docs/BEAT_PLAN.md](docs/BEAT_PLAN.md) — team plan, stage-by-stage route, gym/League counters, story gate checklist.
 
 ## How it plays
 
@@ -31,6 +36,8 @@ An AI agent plays **Pokémon White (Nintendo DS)** from a new game and tries to 
 |---|---|
 | `PLAN.md` | Goal, phases, rules |
 | `CHANGELOG.md` | Live status + session history |
+| `docs/GAME_INFO.md` | Game facts: controls, mechanics, TMs, items, missables, level curve |
+| `docs/BEAT_PLAN.md` | How to beat the game: team, route stages, boss counters, story gates |
 | `CONTINUE_PROMPT.md` | Prompt used to resume in a new chat |
 | `notes/NOTES.md` | In-game notes: team, badges, next goal |
 | `run.sh` | Starts the patched harness with the local ROM |
@@ -53,8 +60,10 @@ An AI agent plays **Pokémon White (Nintendo DS)** from a new game and tries to 
 | Milestone | Status |
 |---|---|
 | Setup + patched screen MCP | done |
+| Game research + beat plan | done |
 | New game + starter (Tepig, Lv 6) | done |
 | First rival battles (Bianca, Cheren) | won |
+| Xtransceiver from Mom, outside house | done |
 | Trio Badge (Striaton gym) | 0 / 8 badges |
-| Elite Four + Champion | not started |
+| Elite Four + N + Ghetsis | not started |
 | Hall of Fame | not yet |
