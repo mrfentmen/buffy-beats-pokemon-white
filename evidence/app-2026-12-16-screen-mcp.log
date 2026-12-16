@@ -1,0 +1,49 @@
+Type-safe project accessors is an incubating feature.
+> Task :checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :libretro-rollback:libretro-rollback:kmpPartiallyResolvedDependenciesChecker
+> Task :pokemon-client:pokemon-client:kmpPartiallyResolvedDependenciesChecker
+> Task :convertXmlValueResourcesForMain NO-SOURCE
+> Task :libretro-rollback:libretro-rollback:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :pokemon-client:pokemon-client:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :copyNonXmlValueResourcesForMain NO-SOURCE
+> Task :prepareComposeResourcesTaskForMain NO-SOURCE
+> Task :generateResourceAccessorsForMain SKIPPED
+> Task :generateActualResourceCollectorsForMain SKIPPED
+> Task :generateComposeResClass SKIPPED
+> Task :pokemon-client:pokemon-client:compileKotlinJvm UP-TO-DATE
+> Task :libretro-rollback:libretro-rollback:compileKotlinJvm UP-TO-DATE
+> Task :pokemon-client:pokemon-client:compileJvmMainJava NO-SOURCE
+> Task :libretro-rollback:libretro-rollback:compileJvmMainJava NO-SOURCE
+> Task :pokemon-client:pokemon-client:jvmProcessResources NO-SOURCE
+> Task :pokemon-client:pokemon-client:processJvmMainResources SKIPPED
+> Task :pokemon-client:pokemon-client:jvmMainClasses UP-TO-DATE
+> Task :libretro-rollback:libretro-rollback:jvmProcessResources NO-SOURCE
+> Task :libretro-rollback:libretro-rollback:processJvmMainResources SKIPPED
+> Task :assembleMainResources
+> Task :libretro-rollback:libretro-rollback:jvmMainClasses UP-TO-DATE
+> Task :pokemon-client:pokemon-client:jvmJar UP-TO-DATE
+> Task :libretro-rollback:libretro-rollback:jvmJar UP-TO-DATE
+> Task :pokemon-client:pokemon-client-libretro:kmpPartiallyResolvedDependenciesChecker
+> Task :pokemon-client:pokemon-client-libretro:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :pokemon-client:pokemon-client-libretro:compileKotlinJvm UP-TO-DATE
+> Task :pokemon-client:pokemon-client-libretro:compileJvmMainJava NO-SOURCE
+> Task :pokemon-client:pokemon-client-libretro:jvmProcessResources NO-SOURCE
+> Task :pokemon-client:pokemon-client-libretro:processJvmMainResources SKIPPED
+> Task :pokemon-client:pokemon-client-libretro:jvmMainClasses UP-TO-DATE
+> Task :processResources
+> Task :pokemon-client:pokemon-client-libretro:jvmJar UP-TO-DATE
+> Task :pokemon-client:pokemon-client-rollback:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :pokemon-client:pokemon-client-rollback:compileKotlin UP-TO-DATE
+> Task :pokemon-client:pokemon-client-rollback:compileJava NO-SOURCE
+> Task :pokemon-client:pokemon-client-rollback:processResources NO-SOURCE
+> Task :pokemon-client:pokemon-client-rollback:classes UP-TO-DATE
+> Task :pokemon-client:pokemon-client-rollback:jar UP-TO-DATE
+> Task :compileKotlin UP-TO-DATE
+> Task :compileJava NO-SOURCE
+> Task :classes
+
+> Task :startApp
+ai-plays-online: white.nds
+[music during pauses] unavailable: the ROM's sound driver isn't a known one (ARM7 binary 364259352fffdcd15b75c2d9e997d2ed0d877190)
+ai-plays-online: Unknown DS game (SCREEN) on DeSmuME git 95b4d79
+kotlin-logging: initializing... active logger factory: Slf4jLoggerFactory

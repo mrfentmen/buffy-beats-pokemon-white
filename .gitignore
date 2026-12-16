@@ -1,0 +1,11 @@
+# Local only: ROM, saves, harness jar/source, MCP session, screenshots
+rom/
+tools/java/
+tools/app/
+tools/.mcp_session
+tools/.mcp_images/
+*.sav
+*.dsv
+*.state
+*.ml1
+.DS_Store

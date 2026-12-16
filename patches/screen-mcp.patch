@@ -1,0 +1,470 @@
+diff --git a/src/main/kotlin/me/nathanfallet/aiplayspokemon/mcp/GameMcpServer.kt b/src/main/kotlin/me/nathanfallet/aiplayspokemon/mcp/GameMcpServer.kt
+index e1326ce..7633f7d 100644
+--- a/src/main/kotlin/me/nathanfallet/aiplayspokemon/mcp/GameMcpServer.kt
++++ b/src/main/kotlin/me/nathanfallet/aiplayspokemon/mcp/GameMcpServer.kt
+@@ -93,7 +93,7 @@ class GameMcpServer(
+     private val reasoningRequired: () -> Boolean = { true },
+     /** Where the delivery verdicts "lost" / "uncertain" are logged ([DeliveryLog]). */
+     deliveryLog: DeliveryLog = DeliveryLog(null),
+-) {
++) : McpServerHandle {
+     private val mutex = Mutex()
+ 
+     /** Runs `get_state` and `act`: the call lock, delivery of their answers, progress notifications ([ToolCalls]). */
+@@ -106,15 +106,15 @@ class GameMcpServer(
+     private val _activity = MutableStateFlow(AgentActivity())
+ 
+     /** Calls made by the external agent, shown in the UI. */
+-    val activity: StateFlow<AgentActivity> = _activity.asStateFlow()
++    override val activity: StateFlow<AgentActivity> = _activity.asStateFlow()
+ 
+ 
+-    val url get() = "http://localhost:$port/mcp"
++    override val url get() = "http://localhost:$port/mcp"
+ 
+     /** See [GameSession.blindUses]. */
+-    val blindUses get() = session.blindUses
++    override val blindUses get() = session.blindUses
+ 
+-    fun start() {
++    override fun start() {
+         if (engine != null) return
+         engine = embeddedServer(CIO, port = port, host = "127.0.0.1") {
+             mcpStreamableHttp(path = "/mcp") { createServer() }
+@@ -136,7 +136,7 @@ class GameMcpServer(
+         if (pauseWhileThinking()) host.pause()
+     }
+ 
+-    fun stop() {
++    override fun stop() {
+         engine?.stop(500, 1_000)
+         engine = null
+         host.resume()
+diff --git a/src/main/kotlin/me/nathanfallet/aiplayspokemon/mcp/McpServerHandle.kt b/src/main/kotlin/me/nathanfallet/aiplayspokemon/mcp/McpServerHandle.kt
+new file mode 100644
+index 0000000..d966a64
+--- /dev/null
++++ b/src/main/kotlin/me/nathanfallet/aiplayspokemon/mcp/McpServerHandle.kt
+@@ -0,0 +1,12 @@
++package me.nathanfallet.aiplayspokemon.mcp
++
++import kotlinx.coroutines.flow.StateFlow
++
++/** Common handle for the MCP server the app runs: the typed one when the ROM has a RAM reader, the screen one otherwise. */
++interface McpServerHandle {
++    val url: String
++    val activity: StateFlow<AgentActivity>
++    val blindUses: StateFlow<Map<String, Int>>
++    fun start()
++    fun stop()
++}
+diff --git a/src/main/kotlin/me/nathanfallet/aiplayspokemon/mcp/ScreenMcpServer.kt b/src/main/kotlin/me/nathanfallet/aiplayspokemon/mcp/ScreenMcpServer.kt
+new file mode 100644
+index 0000000..1a7b81d
+--- /dev/null
++++ b/src/main/kotlin/me/nathanfallet/aiplayspokemon/mcp/ScreenMcpServer.kt
+@@ -0,0 +1,354 @@
++package me.nathanfallet.aiplayspokemon.mcp
++
++import dev.kotlinds.pokemonclient.Memory
++import dev.kotlinds.pokemonclient.console.Button
++import dev.kotlinds.pokemonclient.console.Frame
++import dev.kotlinds.pokemonclient.console.TouchPoint
++import dev.kotlinds.pokemonclient.runtime.ActionInterruptedException
++import dev.kotlinds.pokemonclient.runtime.InputProbe
++import io.ktor.server.cio.CIO
++import io.ktor.server.engine.EmbeddedServer
++import io.ktor.server.engine.embeddedServer
++import io.modelcontextprotocol.kotlin.sdk.server.Server
++import io.modelcontextprotocol.kotlin.sdk.server.ServerOptions
++import io.modelcontextprotocol.kotlin.sdk.server.mcpStreamableHttp
++import io.modelcontextprotocol.kotlin.sdk.types.CallToolResult
++import io.modelcontextprotocol.kotlin.sdk.types.ImageContent
++import io.modelcontextprotocol.kotlin.sdk.types.Implementation
++import io.modelcontextprotocol.kotlin.sdk.types.ServerCapabilities
++import io.modelcontextprotocol.kotlin.sdk.types.TextContent
++import io.modelcontextprotocol.kotlin.sdk.types.ToolSchema
++import kotlinx.coroutines.flow.MutableStateFlow
++import kotlinx.coroutines.flow.StateFlow
++import kotlinx.coroutines.flow.asStateFlow
++import kotlinx.coroutines.flow.update
++import kotlinx.coroutines.sync.Mutex
++import kotlinx.coroutines.sync.withLock
++import kotlinx.serialization.json.JsonArray
++import kotlinx.serialization.json.JsonElement
++import kotlinx.serialization.json.JsonObject
++import kotlinx.serialization.json.JsonPrimitive
++import kotlinx.serialization.json.add
++import kotlinx.serialization.json.buildJsonArray
++import kotlinx.serialization.json.buildJsonObject
++import kotlinx.serialization.json.contentOrNull
++import kotlinx.serialization.json.intOrNull
++import kotlinx.serialization.json.jsonPrimitive
++import kotlinx.serialization.json.put
++import kotlinx.serialization.json.putJsonArray
++import kotlinx.serialization.json.putJsonObject
++import me.nathanfallet.aiplayspokemon.agent.ActionReport
++import me.nathanfallet.aiplayspokemon.agent.ReaderActions
++import me.nathanfallet.aiplayspokemon.agent.ScreenState
++import me.nathanfallet.aiplayspokemon.emulator.ConsoleHost
++import me.nathanfallet.aiplayspokemon.emulator.Screens
++import java.awt.image.BufferedImage
++import java.io.ByteArrayOutputStream
++import java.util.Base64
++import javax.imageio.ImageIO
++
++/**
++ * MCP server for games the app has no RAM reader for (screen-only games, e.g. Pokémon Black/White).
++ * The agent sees both screens as PNG pictures and acts with raw button presses, holds, waits and touches.
++ */
++class ScreenMcpServer(
++    private val host: ConsoleHost,
++    private val port: Int,
++    private val pauseWhileThinking: () -> Boolean = { true },
++) : McpServerHandle {
++
++    private val mutex = Mutex()
++    private var engine: EmbeddedServer<*, *>? = null
++    private val screenState = ScreenState()
++    private val inputProbe = InputProbe { _: Memory -> emptySet() }
++
++    private val _activity = MutableStateFlow(AgentActivity())
++    override val activity: StateFlow<AgentActivity> = _activity.asStateFlow()
++    private val _blindUses = MutableStateFlow<Map<String, Int>>(emptyMap())
++    override val blindUses: StateFlow<Map<String, Int>> = _blindUses.asStateFlow()
++    override val url get() = "http://localhost:$port/mcp"
++
++    @Volatile
++    private var agentSeen = false
++
++    /** Last known signature of each screen (the picture the previous action left). */
++    private val lastSeen = mutableMapOf<Screens.Screen, ScreenState.Signature>()
++    private var lastAction: String? = null
++    private var lastReports: Map<Screens.Screen, ActionReport> = emptyMap()
++    private val notes = ArrayDeque<String>()
++
++    override fun start() {
++        if (engine != null) return
++        engine = embeddedServer(CIO, port = port, host = "127.0.0.1") {
++            mcpStreamableHttp(path = "/mcp") { createServer() }
++        }.start(wait = false)
++    }
++
++    override fun stop() {
++        engine?.stop(500, 1_000)
++        engine = null
++        host.resume()
++    }
++
++    private fun agentArrived() {
++        if (agentSeen) return
++        agentSeen = true
++        if (pauseWhileThinking()) host.pause()
++    }
++
++    private suspend fun <T> running(block: suspend () -> T): T {
++        agentSeen = true
++        host.resume()
++        try {
++            return block()
++        } finally {
++            if (pauseWhileThinking()) host.pause()
++        }
++    }
++
++    private fun createServer() = Server(
++        Implementation(name = "ai-plays-online-screen", version = "1.0.1"),
++        ServerOptions(capabilities = ServerCapabilities(tools = ServerCapabilities.Tools(listChanged = false))),
++        instructions = INSTRUCTIONS,
++    ) {
++        addTool(
++            name = "get_state",
++            description = "See both DS screens (top and bottom as PNG images) and the actions you can take. Call this first, and after every act if you did not already get the state with the act result.",
++            inputSchema = ToolSchema(properties = buildJsonObject {}),
++        ) { request ->
++            agentArrived()
++            mutex.withLock {
++                val content = buildStateContent()
++                CallToolResult(content = content)
++            }
++        }
++        addTool(
++            name = "act",
++            description = "Do one action and get the new screens back. `action` is one of the ids in get_state.actions (for example \"press_a\", \"hold_down\", \"wait\") or an object {\"type\":\"press\",\"button\":\"a\"}. Optional `then` is a list of further actions done in order (max 8). Optional `reasoning` is one short sentence for the viewers.",
++            inputSchema = ToolSchema(
++                properties = buildJsonObject {
++                    putJsonObject("action") {
++                        put("description", "An action id like press_a / hold_down / wait, or an object {type: press, button: a} / {type: hold, button: down, frames: 30} / {type: wait, frames: 60} / {type: touch, x: 128, y: 96}.")
++                    }
++                    putJsonObject("then") {
++                        put("type", "array")
++                        put("description", "Optional further actions done right after, in order (max 8).")
++                    }
++                    putJsonObject("reasoning") {
++                        put("type", "string")
++                        put("description", "One short sentence: why you do this (shown to the people watching).")
++                    }
++                    putJsonObject("note") {
++                        put("type", "string")
++                        put("description", "Optional note to yourself (goal, plan), given back with get_state.")
++                    }
++                },
++            ),
++        ) { request ->
++            val arguments = request.arguments ?: JsonObject(emptyMap())
++            val reasoning = arguments["reasoning"]?.jsonPrimitive?.contentOrNull
++            arguments["note"]?.jsonPrimitive?.contentOrNull?.let { note ->
++                notes.addLast(note.take(400))
++                while (notes.size > 20) notes.removeFirst()
++            }
++            val elements = buildList {
++                arguments["action"]?.let { add(it) }
++                (arguments["then"] as? JsonArray)?.forEach { add(it) }
++            }
++            if (elements.isEmpty()) return@addTool error("`action` is missing. Use an id from get_state.actions, e.g. press_a.")
++            if (elements.size > 8) return@addTool error("At most 8 actions per call, got ${elements.size}.")
++            val actions = elements.map { element -> parseAction(element) ?: return@addTool error(unknownAction(element)) }
++            val label = elements.joinToString(" → ") { describeAction(it) }
++            _activity.update { it.started(label, reasoning) }
++            val outcome = runCatching {
++                running {
++                    mutex.withLock {
++                        val performed = mutableListOf<String>()
++                        val reportsJson = mutableListOf<String>()
++                        for ((index, plan) in actions.withIndex()) {
++                            val (reports, failure) = perform(plan)
++                            performed += describeAction(elements[index])
++                            lastReports = reports
++                            lastAction = describeAction(elements[index])
++                            reportsJson += Screen.write(reports)
++                            if (failure != null) {
++                                return@withLock Pair(performed, reportsJson) to failure
++                            }
++                        }
++                        lastAction = label
++                        Pair(performed, reportsJson) to null
++                    }
++                }
++            }.getOrElse { failure ->
++                _activity.update { it.finished(false, failure.message ?: failure::class.java.simpleName) }
++                return@addTool error("action failed: ${failure.message ?: failure::class.java.simpleName}")
++            }
++            val (executed, failure) = outcome
++            val (performed, reportsJson) = executed
++            val state = buildJsonObject {
++                put("ok", failure == null)
++                putJsonArray("performed") { performed.forEach { add(JsonPrimitive(it)) } }
++                putJsonArray("screen_reports") { reportsJson.forEach { add(JsonPrimitive(it)) } }
++                failure?.let { put("problem", it) }
++                putJsonArray("notes") { notes.forEach { add(JsonPrimitive(it)) } }
++            }
++            _activity.update { it.finished(failure == null, failure) }
++            val content = mutableListOf<io.modelcontextprotocol.kotlin.sdk.types.ContentBlock>(TextContent(state.toString()))
++            content += screenImages()
++            CallToolResult(content = content)
++        }
++        addTool(
++            name = "screenshot",
++            description = "Just the two DS screens as PNG images (top first, then bottom).",
++        ) { request ->
++            agentArrived()
++            CallToolResult(content = screenImages())
++        }
++    }
++
++    private fun buildStateContent(): List<io.modelcontextprotocol.kotlin.sdk.types.ContentBlock> {
++        val frame = host.frames.value
++        val state = buildJsonObject {
++            put("mode", "screen")
++            put("game", "Screen-only DS game (no RAM reader). Look at the two attached PNGs: top screen first, then bottom screen.")
++            put("how_to_play", "press_a advances text and confirms; press_b cancels; hold_up/down/left/right walks or moves the menu cursor; press_start opens the pause menu; press_x and press_y are game actions. Use `act` with an action id, or an object for custom button holds.")
++            putJsonObject("actions") { ReaderActions.options().forEach { (id, description) -> put(id, description) } }
++            lastAction?.let { put("last_action", it) }
++            if (lastReports.isNotEmpty()) put("last_action_reports", Screen.write(lastReports))
++            if (frame == null) put("warning", "No frame yet: the emulator has not produced a picture.")
++            putJsonArray("notes") { notes.forEach { add(JsonPrimitive(it)) } }
++        }
++        val content = mutableListOf<io.modelcontextprotocol.kotlin.sdk.types.ContentBlock>(TextContent(state.toString()))
++        content += screenImages(frame)
++        return content
++    }
++
++    private fun screenImages(frame: Frame? = host.frames.value): List<io.modelcontextprotocol.kotlin.sdk.types.ContentBlock> {
++        val shown = frame ?: return emptyList()
++        return Screens.Screen.entries.map { screen ->
++            ImageContent(data = pngOf(shown, screen), mimeType = "image/png")
++        }
++    }
++
++    private fun pngOf(frame: Frame, screen: Screens.Screen): String {
++        val (x, y, width, height) = Screens.regionOf(frame, screen)
++        val image = BufferedImage(width, height, BufferedImage.TYPE_INT_RGB)
++        for (row in 0 until height) {
++            for (column in 0 until width) {
++                image.setRGB(column, row, frame.pixels[(y + row) * frame.width + (x + column)])
++            }
++        }
++        val bytes = ByteArrayOutputStream().also { ImageIO.write(image, "png", it) }.toByteArray()
++        return Base64.getEncoder().encodeToString(bytes)
++    }
++
++    /** Run one plan on the console, measuring which screen answered and how long it stayed still. */
++    private suspend fun perform(plan: ReaderActions.Plan): Pair<Map<Screens.Screen, ActionReport>, String?> {
++        val start = if (lastSeen.isEmpty()) {
++            host.frames.value?.let { frame -> Screens.Screen.entries.associateWith { screen -> screenState.signatureOf(frame, screen) } }.orEmpty()
++        } else lastSeen.toMap()
++        val previous = mutableMapOf<Screens.Screen, ScreenState.Signature>()
++        val stableRun = mutableMapOf<Screens.Screen, Int>()
++        val changed = mutableMapOf<Screens.Screen, Boolean>()
++        val failure = try {
++            host.lease("screen action", inputProbe) {
++                repeat(plan.heldFrames) {
++                    step(1, plan.input())
++                    host.frames.value?.let { frame ->
++                        for (screen in Screens.Screen.entries) previous[screen] = screenState.signatureOf(frame, screen)
++                    }
++                }
++                repeat(plan.settleFrames) {
++                    step(1)
++                    host.frames.value?.let { frame ->
++                        for (screen in Screens.Screen.entries) {
++                            val signature = screenState.signatureOf(frame, screen)
++                            val before = previous[screen]
++                            if (before != null && signature.sameAs(before)) {
++                                stableRun[screen] = (stableRun[screen] ?: 0) + 1
++                            } else {
++                                stableRun[screen] = 0
++                            }
++                            start[screen]?.let { if (!signature.sameAs(it)) changed[screen] = true }
++                            previous[screen] = signature
++                        }
++                    }
++                }
++            }
++            null
++        } catch (interrupted: ActionInterruptedException) {
++            "interrupted by the human"
++        }
++        previous.forEach { (screen, signature) -> lastSeen[screen] = signature }
++        if (previous.isEmpty()) {
++            host.frames.value?.let { frame ->
++                for (screen in Screens.Screen.entries) lastSeen[screen] = screenState.signatureOf(frame, screen)
++            }
++        }
++        val reports = Screens.Screen.entries.associateWith { screen ->
++            ActionReport(changed = changed[screen] == true, stableFrames = stableRun[screen] ?: 0)
++        }
++        return reports to failure
++    }
++
++    private fun parseAction(element: JsonElement): ReaderActions.Plan? {
++        if (element is JsonPrimitive && element.isString) return ReaderActions.plan(element.content)
++        if (element !is JsonObject) return null
++        val type = element["type"]?.jsonPrimitive?.contentOrNull?.lowercase() ?: "press"
++        fun button(): Button? {
++            val name = element["button"]?.jsonPrimitive?.contentOrNull ?: return null
++            return Button.entries.firstOrNull { it.name.equals(name, ignoreCase = true) }
++        }
++        return when (type) {
++            "press" -> button()?.let { ReaderActions.Plan(buttons = setOf(it), heldFrames = element["hold"]?.jsonPrimitive?.intOrNull ?: ReaderActions.PRESS_FRAMES, settleFrames = element["settle"]?.jsonPrimitive?.intOrNull ?: ReaderActions.SETTLE_FRAMES) }
++            "hold" -> button()?.let { ReaderActions.Plan(buttons = setOf(it), heldFrames = element["frames"]?.jsonPrimitive?.intOrNull ?: ReaderActions.HOLD_FRAMES, settleFrames = element["settle"]?.jsonPrimitive?.intOrNull ?: ReaderActions.SETTLE_FRAMES) }
++            "wait" -> ReaderActions.Plan(heldFrames = 0, settleFrames = (element["frames"]?.jsonPrimitive?.intOrNull ?: ReaderActions.WAIT_FRAMES).coerceIn(1, 600))
++            "touch" -> {
++                val x = element["x"]?.jsonPrimitive?.intOrNull ?: return null
++                val y = element["y"]?.jsonPrimitive?.intOrNull ?: return null
++                ReaderActions.Plan(touch = TouchPoint(x, y), settleFrames = element["settle"]?.jsonPrimitive?.intOrNull ?: ReaderActions.SETTLE_FRAMES)
++            }
++            else -> null
++        }?.let { plan ->
++            plan.copy(heldFrames = plan.heldFrames.coerceIn(0, 240), settleFrames = plan.settleFrames.coerceIn(0, 600))
++        }
++    }
++
++    private fun describeAction(element: JsonElement): String {
++        if (element is JsonPrimitive) return element.content
++        val obj = element as? JsonObject ?: return element.toString()
++        val type = obj["type"]?.jsonPrimitive?.contentOrNull ?: "press"
++        return when (type) {
++            "press", "hold" -> "$type ${obj["button"]?.jsonPrimitive?.contentOrNull ?: "?"}"
++            "wait" -> "wait ${obj["frames"]?.jsonPrimitive?.contentOrNull ?: ReaderActions.WAIT_FRAMES}"
++            "touch" -> "touch ${obj["x"]?.jsonPrimitive?.contentOrNull},${obj["y"]?.jsonPrimitive?.contentOrNull}"
++            else -> type
++        }
++    }
++
++    private fun unknownAction(element: JsonElement): String =
++        "Unknown action ${element.toString().take(120)}. Use an id from get_state.actions (e.g. press_a, hold_down, wait) or an object like {\"type\":\"press\",\"button\":\"a\"}."
++
++    private fun error(message: String) = CallToolResult(content = listOf(TextContent(message)), isError = true)
++
++    private object Screen {
++        fun write(reports: Map<Screens.Screen, ActionReport>): String = buildJsonObject {
++            reports.forEach { (screen, report) ->
++                putJsonObject(screen.name.lowercase()) {
++                    put("changed", report.changed)
++                    put("stable_frames", report.stableFrames)
++                }
++            }
++        }.toString()
++    }
++
++    private companion object {
++        const val INSTRUCTIONS =
++            "You are playing a Nintendo DS game through its two screens (no RAM reader for this ROM). " +
++                "Call get_state to see the top and bottom screens as PNG images and the action ids. " +
++                "Then call act with one action id (press_a, press_b, press_up/down/left/right, press_start, press_x, press_y, press_l, press_r, press_select, hold_up/down/left/right, wait, wait_long, touch_X_Y), " +
++                "or {\"type\":\"press\",\"button\":\"a\"} / {\"type\":\"hold\",\"button\":\"down\",\"frames\":30}. " +
++                "act returns the new screens. The reports say which screen changed and how long it was still: a screen still for 60+ frames is waiting for input. " +
++                "Text boxes advance with A; menus move with the D-pad and confirm with A; B cancels. Play to progress through the story."
++    }
++}
+diff --git a/src/main/kotlin/me/nathanfallet/aiplayspokemon/ui/AppController.kt b/src/main/kotlin/me/nathanfallet/aiplayspokemon/ui/AppController.kt
+index 295a615..996c669 100644
+--- a/src/main/kotlin/me/nathanfallet/aiplayspokemon/ui/AppController.kt
++++ b/src/main/kotlin/me/nathanfallet/aiplayspokemon/ui/AppController.kt
+@@ -54,6 +54,8 @@ import me.nathanfallet.aiplayspokemon.agent.ControlMode
+ import me.nathanfallet.aiplayspokemon.agent.PlayerSettings
+ import me.nathanfallet.aiplayspokemon.mcp.DeliveryLog
+ import me.nathanfallet.aiplayspokemon.mcp.GameMcpServer
++import me.nathanfallet.aiplayspokemon.mcp.McpServerHandle
++import me.nathanfallet.aiplayspokemon.mcp.ScreenMcpServer
+ import me.nathanfallet.aiplayspokemon.agent.GameSession
+ import me.nathanfallet.aiplayspokemon.decision.claudecode.ClaudeCodeDecisionModel
+ import me.nathanfallet.aiplayspokemon.decision.llm.LlmDecisionModel
+@@ -245,10 +247,10 @@ class AppController(
+      */
+     val player: StateFlow<AgentPlayer?> = _player.asStateFlow()
+ 
+-    private val _mcp = MutableStateFlow<GameMcpServer?>(null)
++    private val _mcp = MutableStateFlow<McpServerHandle?>(null)
+ 
+     /** The MCP server when enabled: an external agent plays through it instead of our own loop. */
+-    val mcp: StateFlow<GameMcpServer?> = _mcp.asStateFlow()
++    val mcp: StateFlow<McpServerHandle?> = _mcp.asStateFlow()
+ 
+     /**
+      * Watches every frame and logs what happens (texts, battle messages, captures...), so agents get everything
+@@ -383,13 +385,18 @@ class AppController(
+ 
+     /** Runs the MCP server only while the MCP tab is selected (one player at a time). */
+     private fun updateMcpServer() {
+-        val wanted = _backend.value == DecisionBackend.MCP && game != null
++        val wanted = _backend.value == DecisionBackend.MCP
+         val running = _mcp.value
+         if (wanted && running == null) {
+-            val session = session(game, confirmDelivery = true)
+-            val server = GameMcpServer(session, emulator, config.mcpPort, pauseWhileThinking = { _settings.value.pauseWhileThinking },
+-                reasoningRequired = { _settings.value.reasoning },
+-                deliveryLog = DeliveryLog.startingNow(config.dataDirectory.resolve("runs")))
++            val server: McpServerHandle = if (game != null) {
++                val session = session(game, confirmDelivery = true)
++                GameMcpServer(session, emulator, config.mcpPort, pauseWhileThinking = { _settings.value.pauseWhileThinking },
++                    reasoningRequired = { _settings.value.reasoning },
++                    deliveryLog = DeliveryLog.startingNow(config.dataDirectory.resolve("runs")))
++            } else {
++                // Screen-only ROM (no RAM reader): same MCP, raw buttons and both screens as pictures.
++                ScreenMcpServer(emulator, config.mcpPort, pauseWhileThinking = { _settings.value.pauseWhileThinking })
++            }
+             server.start()
+             _mcp.value = server
+         } else if (!wanted && running != null) {
