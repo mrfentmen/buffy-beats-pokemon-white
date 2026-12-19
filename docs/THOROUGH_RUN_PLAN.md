@@ -12,6 +12,8 @@ Player name: **BUFFY**. New game from scratch. All old progress is discarded.
   walking it fully and checking every trainer and item.
 - **No wild grinding / no farming:** never pace in grass, never farm Audino, never re-battle for levels.
   XP comes from the planned trainer clears, mandatory encounters, Exp. Share and the Lucky Egg.
+  **Override (2026-12-19 user request):** one wild-grass farm is allowed — Route 2 tall grass, Tepig L10→L15/17
+  (`docs/FARM_PLAN.md`). Nothing else is farmed; everything after follows the normal rules.
 - **Capture over grind:** when a needed team member appears, catch a higher-level or evolved form with
   Great/Ultra Balls instead of raising a low-level one. Take the best available level/evolution window.
   Master Ball is reserved for **Zekrom** only.

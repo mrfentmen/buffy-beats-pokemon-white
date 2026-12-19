@@ -7,9 +7,9 @@ sources.
 ## 0. Rules and play protocol
 
 - New game, no cheats, no RAM edits, no save edits, no save-state rewinds. In-game saves only.
-- Play only through the screen MCP tools (`get_state`, `act`, `screenshot`).
-- Each turn: read both screens -> choose one action -> check the returned screens. OCR
-  (`tools/ocr.py`) helps read dialogue, but trust the PNGs when OCR is empty.
+- Play through the MCP tools only. Since 2026-12-19 the typed Gen 5 RAM driver (`tools/agent/w5ram.py`) is the
+  primary reader (position, party/battle HP-PP, dialogue/menu text); screenshots are a fallback only. OCR is
+  retired from the play loop.
 - Dialogue: send **one `press_a` per `act` call** (or a short chain with `wait` between presses) and check the
   screen. Fast chains of `press_a` can be dropped. Walking uses `hold_*` actions and works in chains.
 - Menus: open with **X**. Battle: touch FIGHT (128,80), then move slot 1 (64,60) or slot 2 (192,60).

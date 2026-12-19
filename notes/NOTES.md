@@ -50,10 +50,21 @@
   position `0x0224F92C` (zone; X at +6, Z at +10, Y at +14; Y grows downward).
 - Overworld world coords sit in a matrix cell (cell_x*32, cell_z*32): Route 1 matrix 0 cell (24,21) =
   origin (768,672); Nuvema Town cell (24,23) = origin (768,736). Interiors use small tile coords.
-- The PK5 HP field in RAM can lag behind battle HP (screen shows 13/23 while RAM said 23/23 once) — trust
-  the screen in battle.
+- The party PK5 HP field can lag during battle. `w5ram` instead reads live `BtlPokeParam` HP/PP through
+  validated pointer chains; no screen or OCR reading is used.
+- `tools/agent/w5ram.py` is the typed RAM-only driver: `state`, `go_to`, `interact`, `advance_dialogue`,
+  `choose`, `attack`, `settle`, and `save_game`. Isolated tests verified field save/dialogue and multi-turn
+  wild battles through return to overworld. See `docs/white-ram-adapter.md`; live integration is still pending.
 
-## Next objective
-- Typed Gen 5 RAM reader (SoulSilver-style) is being built (byte-matching ROM in hand) — OCR no longer needed.
-- Then heal at the Accumula Pokémon Center (Tepig 11/33) and run the Route 2 grass farm loop per
-  `docs/FARM_PLAN.md` (Tepig Lv 10 → 15/17), then Route 2 trainers → Striaton City (Stage A).
+## Next objective (planning done — waiting on the typed RAM reader; no game input)
+- Pre-flight on the isolated copy (`docs/FARM_PLAN.md` §9): `w5ram` state, attack by move name, `Run` in a wild
+  battle (success + failure paths), level-up move prompt (learn Flame Charge, drop Odor Sleuth), gate warp
+  320 → 397, heal NPC → full HP/PP. Only then back up the live save and switch live.
+- Then: heal at the Accumula Center (Tepig 11/33) and run the Route 2 farm — **~52 KOs to Tepig L15** (Flame
+  Charge), ~101 to L17 (Pignite); budget 56 / 106. Battle rules: Ember → Flame Charge, RUN at ≤35 % HP, heal
+  trip at <50 % HP or Ember PP ≤ 5, save after each heal cycle.
+- After the farm, in order (`docs/CATCH_KILL_PLAN.md`): Route 2 trainers (Jimmy, Mali, Roland) → items →
+  Bianca → Striaton items → Dreamyard trainers + gift Pansage Lv10 → Trainers' School Cheren → gym trainers
+  Maxwell / Tia → Cress (Trio Badge) → Fennel Cut → Dreamyard grunts → C-Gear → Stage B Route 3.
+- Open issues: gate warp (320, 15,4–15,6 → 397) never fired in v1 probes; `Run`, level-up moves, heal NPC and
+  bag/captures are not verified in `w5ram` yet.

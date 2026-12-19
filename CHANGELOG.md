@@ -14,13 +14,14 @@ update "Current status" below.** Keep it short: date, done, next. The in-game no
 - **ROM:** `rom/white.nds` — Pokémon White (USA, Europe) (NDSi Enhanced), code `IRAO`,
   268,435,456 bytes (256 MiB),
   sha256 `b288bb061fd646894f5059f55cd0a1efb13b4f0cfd3d9e06e9e42a5bd9431ac6`. Not in git.
-  **2026-12-19: a byte-matching ROM copy is in hand — a typed Gen 5 RAM reader (SoulSilver-style state) is
-  being built, so OCR is no longer needed.**
+  **2026-12-19: a byte-matching ROM copy is in hand — typed Gen 5 field and wild-battle actions are
+  verified on an isolated copy; live integration is pending, so OCR is not needed by the new driver.**
 - **Tools:** Java 21 (`/opt/homebrew/opt/openjdk@21/bin/java`); patched ai-plays-online built from `main` +
   `patches/screen-mcp.patch` (includes `read_memory`); MCP client `tools/mcp_client.py`; OCR `tools/ocr.py`;
   Gen 5 RAM reader `tools/gen5ram.py` (`tools/gen5data.json`); ROM map/collision reader `tools/g5rom.py`;
   ROM-path walker `tools/g5nav.py travel X Y`; text skipper `tools/g5skip.py` (RAM text + OCR gate, run with
-  the Vision venv python); RAM-only driver `tools/agent/w5fast.py`; farm/heal loop `tools/agent/w5farm.py`.
+  the Vision venv python); legacy RAM-only driver `tools/agent/w5fast.py`; typed RAM-only driver
+  `tools/agent/w5ram.py` (no OCR/Vision); older farm/heal loop `tools/agent/w5farm.py`.
   Screen MCP on `http://127.0.0.1:3333/mcp`; app data in `~/.ai-plays-online/`; save `~/.ai-plays-online/saves/white.dsv`.
 - **Game:** new game as **BUFFY**, 0 badges; **Tepig Lv 10** (Tackle 33/35, Tail Whip 30/30, Ember 24/25,
   Odor Sleuth 40/40; 11/33 HP, exp 570, Impish) + **Lillipup Lv 3** (Leer, Tackle; 15/15 HP, exp 57).
@@ -31,12 +32,13 @@ update "Current status" below.** Keep it short: date, done, next. The in-game no
   Rare Candy and save them for League prep; catch higher-level/evolved Pokemon with Great/Ultra Balls (Master
   Ball only for Zekrom); save before and after every battle/capture; save money; copy save to `evidence/`
   after each badge and before the League. Details and checklists: `docs/THOROUGH_RUN_PLAN.md`, `walkthroughs.md`.
-- **Next step:** the typed Gen 5 RAM reader is being built in another chat (byte-matching ROM). When it is
-  live: heal at the Accumula Center (Tepig 11/33 HP) and run the Route 2 grass farm loop per `docs/FARM_PLAN.md`
-  (Tepig L10 → L15/17), then the Route 2 trainers and the Striaton Gym. Open question: the gate warp
-  (320, 15,4–15,6) → 397 did not trigger in my probes.
-- **Docs to read before playing:** `docs/THOROUGH_RUN_PLAN.md`, `docs/GAME_INFO.md`, `docs/BEAT_PLAN.md`,
-  `walkthroughs.md`, `notes/NOTES.md`.
+- **Next step (planning finished; no game input until the typed reader is live):** work the pre-flight checklist
+  in `docs/FARM_PLAN.md` §9 on the isolated copy (Run, level-up move prompt, gate warp 320→397, heal NPC),
+  back up the live save, then run the Route 2 grass farm (52 KOs → Tepig L15; ~101 → L17; loop and budget in
+  `docs/FARM_PLAN.md`) and the ordered Route 2 → Cress runbook in `docs/CATCH_KILL_PLAN.md`.
+  Full catch ledger / kill ledger / money plan: `docs/CATCH_KILL_PLAN.md`.
+- **Docs to read before playing:** `docs/FARM_PLAN.md`, `docs/CATCH_KILL_PLAN.md`, `docs/THOROUGH_RUN_PLAN.md`,
+  `docs/GAME_INFO.md`, `docs/BEAT_PLAN.md`, `walkthroughs.md`, `notes/NOTES.md`.
 
 ## Files
 
@@ -48,7 +50,8 @@ update "Current status" below.** Keep it short: date, done, next. The in-game no
 | `CHANGELOG.md` | This file — status + history |
 | `docs/GAME_INFO.md` | Game facts: controls, mechanics, TMs, items, missables, level curve, sources |
 | `docs/BEAT_PLAN.md` | How to beat the game: team plan, stage-by-stage route, boss counters, story gates |
-| `docs/FARM_PLAN.md` | Route 2 wild-grass XP farming research: exp math, target levels, battle + heal loop |
+| `docs/FARM_PLAN.md` | Route 2 farm plan: Gen V exp math, KO budget, battle + RUN rules, heal loop, pre-flight checklist |
+| `docs/CATCH_KILL_PLAN.md` | Catch ledger, kill ledger (order + counters), ball and money plan |
 | `notes/NOTES.md` | In-game notes: team, places, badges, next goal |
 | `evidence/` | Proof: logs, screenshots, save backups |
 | `run.sh` | Starts the patched app: `./run.sh rom/white.nds` |
@@ -58,6 +61,31 @@ update "Current status" below.** Keep it short: date, done, next. The in-game no
 App data folder (outside project): `~/.ai-plays-online/` — cores, saves, run logs.
 
 ## Log (newest first)
+
+### 2026-12-19 — planning deep-dive (no game input): corrected farm math, catch/kill ledger, ordered runbook
+- Corrected the Route 2 farm math to the Gen V scaled EXP formula: ~36 EXP/KO at Lv 10 down to ~23 at Lv 15 →
+  **~52 KOs to Tepig L15 (Flame Charge)**, ~101 KOs to Lv 17 (Pignite) — not the 27/46 in v1 (v1 ignored the
+  level-difference term). Added the per-encounter EXP table, Monte Carlo ranges and a PP/heal-trip budget.
+- Rewrote `docs/FARM_PLAN.md` (v2): snapshot, wild table, battle + RUN rules, loop algorithm, heal-trip runbook,
+  stop/abort rules, 7-item pre-flight checklist for the typed reader, and the ordered post-farm steps.
+- Added `docs/CATCH_KILL_PLAN.md`: full catch ledger (16 entries, gift Pansage → Zekrom Master Ball, what not
+  to catch, capture routine, ball inventory), kill ledger (Route 2 → Cress in exact order, Stage B–K bosses,
+  Elite Four / N / Ghetsis answers), and the money plan.
+- Status: still planning — waiting for `w5ram` to go live. No game input sent.
+
+### 2026-12-19 — typed RAM-only field + wild-battle driver verified on isolated White
+- Added `tools/agent/w5ram.py` and expanded `tools/gen5ram.py` / `tools/g5rom.py`: typed position, NPCs,
+  Strbuf dialogue, menus, saving, ROM interactables, verified warp crossing, live battle Pokémon/HP/PP,
+  move cursors, packed Fight actions, battle text, and the server’s post-battle A wait. No OCR, Vision,
+  screenshot decisions, RAM writes, cheats, or save-state rewinds.
+- Verified on isolated port 3335: NPC interaction, confirmed in-game save, one-turn and multi-turn wild wins,
+  hidden-cursor activation, diagonal move routing, Tail Whip PP 30 → 29, live HP updates, and return to
+  Route 2 overworld. Post-battle field events are settled separately. Live port 3333 and its save were not
+  touched; live save SHA-256 stayed `c7931c1c57cb5e13f4f381da5aa4263934f30ab73a70cff3d4cac4318bd6aea2`.
+- Added `tools/test_gen5ram.py` and `tools/test_w5ram.py` (15 tests passing) and
+  `docs/white-ram-adapter.md`. Bag, switching, Run, captures, items, forced choices, double battles, trainer
+  battles, and a full-game run remain unverified. Next: integrate the heal/farm loop and re-test the Accumula
+  gate warp in isolation before live play.
 
 ### 2026-12-19 — farm research (docs/FARM_PLAN.md), heal script w5farm.py, saved at Accumula Gate; byte-matching ROM → typed reader; repo buffy-beats-pokemon-white
 - New script `tools/agent/w5farm.py`: `heal()` (319 → gate 320 → 397 → Center 398 → nurse → back), `farm()`
