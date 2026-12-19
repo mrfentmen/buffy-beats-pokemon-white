@@ -18,7 +18,7 @@ import urllib.request
 
 URL = os.environ.get("MCP_URL", "http://127.0.0.1:3333/mcp")
 HERE = os.path.dirname(os.path.abspath(__file__))
-SESSION_FILE = os.path.join(HERE, ".mcp_session")
+SESSION_FILE = os.environ.get("MCP_SESSION_FILE", os.path.join(HERE, ".mcp_session"))
 PROTO = "2025-03-26"
 
 

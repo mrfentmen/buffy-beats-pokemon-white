@@ -24,6 +24,12 @@ if [ ! -f "$JAR" ]; then
   echo "Patched jar missing: $JAR. Run tools/build_app.sh first."
   exit 1
 fi
+# Install the Pokemon White profile and walkthrough the app reads at startup.
+# games.json is only copied when absent so local overrides are never overwritten.
+DATA_DIR="${AI_PLAYS_ONLINE_DATA_DIR:-$HOME/.ai-plays-online}"
+mkdir -p "$DATA_DIR/walkthroughs"
+[ -f "$DATA_DIR/games.json" ] || cp "$DIR/harness/games.json" "$DATA_DIR/games.json"
+cp "$DIR/harness/walkthroughs/pokemon-white.json" "$DATA_DIR/walkthroughs/pokemon-white.json"
 export DECISION_BACKEND=mcp
 export MCP_PORT="${MCP_PORT:-3333}"
 # JAVA_OPTS is optional (for example: JAVA_OPTS="-Duser.home=/tmp/test-home").

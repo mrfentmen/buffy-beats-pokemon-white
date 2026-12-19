@@ -1,0 +1,166 @@
+{
+  "id": "pokemon-white",
+  "provenance": "hand-written",
+  "chapters": [
+    {
+      "id": "white:nuvema-start",
+      "title": "Nuvema Town: starter, rivals, first save",
+      "goal": "Start the new game as BUFFY, open the gift box, pick Tepig, beat Bianca and Cheren, then save in the bedroom.",
+      "hints": [
+        "Pick Tepig from the gift box; Bianca leads with Snivy and Cheren with Oshawott.",
+        "Talk to Mom after both rivals are beaten; she heals the team and gives the Xtransceiver.",
+        "Save before leaving the house: X -> SAVE -> YES, then wait until Saving... is gone."
+      ]
+    },
+    {
+      "id": "white:route1-accumula",
+      "title": "Route 1 to Accumula Town",
+      "goal": "Leave Nuvema, visit Bianca's house for her father scene, get the Pokédex and Town Map, cross Route 1, and reach Accumula Town.",
+      "hints": [
+        "Bianca's house is west/south-west of yours; her father scene is required before the lab.",
+        "Professor Juniper's lab is north-west; after the Pokédex, Mom gives the Town Map outside.",
+        "On Route 1 do the catching tutorial, take the 5 Poké Balls and the Potion, then clear the trainers and items."
+      ]
+    },
+    {
+      "id": "white:accumula-route2",
+      "title": "Accumula Town to Striaton City",
+      "goal": "Tour the Pokémon Center, watch Ghetsis's speech, beat N (Purrloin Lv 7), clear Route 2, and reach Striaton City.",
+      "hints": [
+        "Talk to the people in the Center and plaza; N challenges you in the plaza after the speech.",
+        "Route 2 trainers: Jimmy (Patrat Lv 7), Mali (Purrloin Lv 7), Roland (Lillipup Lv 7).",
+        "Beat Bianca at the Striaton gate, then Cheren at the Trainers' School; collect all city items."
+      ]
+    },
+    {
+      "id": "white:striaton-dreamyard",
+      "title": "Dreamyard and the Striaton Gym",
+      "goal": "Get the gift Pansage, clear the Dreamyard trainers, then beat Cress for the Trio Badge.",
+      "hints": [
+        "The Dreamyard is east of Striaton: the girl gives Pansage Lv 10; clear Eri and Joey.",
+        "For Cress (Water: Lillipup Lv 12, Panpour Lv 14) use Pansage's Grass moves.",
+        "Beat every accessible trainer and item; save before the gym leader and after the badge."
+      ]
+    },
+    {
+      "id": "white:fennel-dreamyard",
+      "title": "Fennel, Cut, and the second Dreamyard visit",
+      "goal": "Get HM01 Cut from Fennel, cut the Dreamyard tree, beat the two Plasma Grunts, and return for the C-Gear.",
+      "hints": [
+        "Exit the gym and talk to Fennel for HM01 Cut; teach it to a party member.",
+        "In the Dreamyard cut the tree; save before the two Grunts (Patrat Lv 10, then Purrloin Lv 10).",
+        "Return to Fennel for the C-Gear; when asked to launch C-Gear communications, answer No."
+      ]
+    },
+    {
+      "id": "white:route3-wellspring",
+      "title": "Route 3 and Wellspring Cave",
+      "goal": "Clear Route 3 including Cheren, do the Wellspring Cave Team Plasma event and tag Double Battle, then reach Nacrene City.",
+      "hints": [
+        "Save before Cheren and before the tag Double Battle with Cheren in Wellspring Cave.",
+        "Clear every trainer and visible item on Route 3 and in the cave; optional TMs 46 and 47 are here.",
+        "In Nacrene City heal, then beat N outside the gym and save before the gym."
+      ]
+    },
+    {
+      "id": "white:nacrene-gym",
+      "title": "Nacrene Gym and Lenora",
+      "goal": "Solve the library puzzle, clear the gym trainers, beat Lenora (Herdier Lv 18, Watchog Lv 20), and start the Pinwheel chase.",
+      "hints": [
+        "Read the books/shelves in order; the last bookcase hides the switch to the stairs.",
+        "Use Fighting moves (Arm Thrust / Low Sweep) on Lenora; heal status and HP.",
+        "After the badge, chase the four Plasma Grunts through Pinwheel Forest and recover the Dragon Skull."
+      ]
+    },
+    {
+      "id": "white:pinwheel-skyarrow",
+      "title": "Pinwheel Forest to Castelia City",
+      "goal": "Finish the Pinwheel Forest chase, get the Dowsing MCHN, clear the forest trainers, catch Petilil, and cross Skyarrow Bridge.",
+      "hints": [
+        "The four Grunts are fought one by one; save before each and heal between.",
+        "Catch Petilil (Lv 14–17) in Pinwheel Forest interior; it is the future Lilligant.",
+        "Clear forest trainers and items including TM22 and TM86, then cross Skyarrow Bridge to Castelia."
+      ]
+    },
+    {
+      "id": "white:castelia-gym",
+      "title": "Castelia City and Burgh",
+      "goal": "Do the Prime Pier Munna event, beat the Battle Company trainers, clear city trainers/items, and beat Burgh for the Insect Badge.",
+      "hints": [
+        "Prime Pier: chase Munna's thief, then clear three Plasma Grunts in the building across from the gym.",
+        "Battle Company 47F/55F gives Revive, Hyper Potion and Exp. Share; give Exp. Share to Petilil.",
+        "Burgh (Bug): Whirlipede Lv 21, Dwebble Lv 21, Leavanny Lv 23; Tepig's Fire moves sweep. Save before and after."
+      ]
+    },
+    {
+      "id": "white:route4-nimbasa",
+      "title": "Route 4, Desert Resort, and Nimbasa City",
+      "goal": "Beat Bianca at the Castelia exit, clear Route 4, Desert Resort and Relic Castle, beat Cheren at the Nimbasa gate, and clear Nimbasa events.",
+      "hints": [
+        "Get TM28 Dig on Route 4 and TM39 Rock Tomb in south-west Desert Resort; catch a high-level Sandile.",
+        "Clear all Desert Resort and Relic Castle trainers/items including the Dowsing Rare Candy.",
+        "At Nimbasa: clear the Day-Care grunts (Bicycle), Bianca's father scene, the Ferris-wheel N event, and get the Sun Stone."
+      ]
+    },
+    {
+      "id": "white:nimbasa-gym",
+      "title": "Nimbasa Gym and Elesa",
+      "goal": "Clear the gym trainers/puzzle and beat Elesa (Emolga ×2 Lv 25, Zebstrika Lv 27) for the Bolt Badge.",
+      "hints": [
+        "Use Rock Tomb on the Emolga (Ground moves do nothing to them) and Dig on Zebstrika.",
+        "Keep the team healed; save before and after Elesa.",
+        "After the badge, clear remaining Nimbasa items and prepare for Route 5."
+      ]
+    },
+    {
+      "id": "white:route5-driftveil",
+      "title": "Route 5 to Driftveil City and Clay",
+      "goal": "Clear Route 5 including Cheren and the tag Double Battle, clear Cold Storage, and beat Clay for the Quake Badge.",
+      "hints": [
+        "Save before the Cheren battle and the Preschoolers' Double Battle; clear every trainer and item.",
+        "Cold Storage: clear the eight Plasma Grunts and catch the highest-level Vanillite (Lv 20–23).",
+        "Clay (Ground): Krokorok Lv 29, Palpitoad Lv 29, Excadrill Lv 31; use Grass/Water moves and heal."
+      ]
+    },
+    {
+      "id": "white:route6-skyla",
+      "title": "Route 6, Chargestone Cave, and Skyla",
+      "goal": "Clear Route 6, cross Chargestone Cave with Clay's Bulldoze and Lucky Egg, ring the Celestial Tower bell, and beat Skyla for the Jet Badge.",
+      "hints": [
+        "Get TM78 Bulldoze from Clay and the Lucky Egg from Juniper; catch a high-level Joltik (Lv 24–27).",
+        "Clear every cave trainer/item, including B2F Rare Candy, then clear Mistralton City and Route 7/Celestial Tower.",
+        "Skyla (Flying): Swoobat Lv 33, Unfezant Lv 33, Swanna Lv 35; use Ice and Electric moves. Save before and after."
+      ]
+    },
+    {
+      "id": "white:twist-icirrus-brycen",
+      "title": "Twist Mountain, Icirrus City, and Brycen",
+      "goal": "Beat Cheren at Twist Mountain, get HM03 Surf, clear Twist Mountain and Icirrus, beat Brycen for the Freeze Badge, then clear Dragonspiral Tower and Relic Castle.",
+      "hints": [
+        "Save before Cheren; Alder gives HM03 Surf. Clear every trainer, item and Rare Candy check on the way.",
+        "Brycen (Ice): Vanillish Lv 37, Cryogonal Lv 37, Beartic Lv 39; use Fire/Fighting moves.",
+        "After the badge: clear Dragonspiral Tower, Relic Castle B1F–B5F (TM30 Shadow Ball, Sun Stone), then see Lenora for the Dark Stone."
+      ]
+    },
+    {
+      "id": "white:route8-opelucid",
+      "title": "Route 8 to Opelucid City and Iris",
+      "goal": "Clear Route 8, the Bianca/Ghetsis Tubeline Bridge scenes, Route 9, Opelucid City, and beat Iris for the Legend Badge.",
+      "hints": [
+        "Take TM43 Flame Charge on Tubeline Bridge and clear every trainer/item on Route 8 and Route 9.",
+        "Get the Master Ball at the north gate of Opelucid and keep it for Zekrom.",
+        "Iris (Dragon): Fraxure Lv 41, Druddigon Lv 41, Haxorus Lv 43; use Ice moves and heal often. Save before and after."
+      ]
+    },
+    {
+      "id": "white:endgame",
+      "title": "Route 10, Victory Road, and the Pokémon League",
+      "goal": "Beat Cheren on Route 10, clear Victory Road, prepare the final team, then beat the Elite Four, catch Zekrom, beat N and Ghetsis, and enter the Hall of Fame.",
+      "hints": [
+        "Save before and after every Elite Four battle; heal with items between battles.",
+        "N's Castle: collect all five items, keep an open party slot, and use the Master Ball on Zekrom.",
+        "Beat N then Ghetsis without saving between; after Ghetsis let the credits finish, save in Nuvema Town, and copy the final save to evidence/."
+      ]
+    }
+  ]
+}

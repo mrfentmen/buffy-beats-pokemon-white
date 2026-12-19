@@ -6,25 +6,37 @@ Read this file first in any new chat. It says where we are and what comes next.
 update "Current status" below.** Keep it short: date, done, next. The in-game notes
 (team, places, badges, goals) live in `notes/NOTES.md`.
 
-## Current status (updated 2026-12-16)
+## Current status (updated 2026-12-19)
 
-- **Phase:** 3 of 6 — playing. Research and beat plan are written. New game started, starter obtained,
-  2 rival battles won, left the house and got the Xtransceiver.
+- **Phase:** 3 of 6 — playing a **fresh new game as BUFFY** (2026-12-19 user override; old `AAAAAAA` save
+  abandoned). Thorough-run rules apply, except the 2026-12-19 user request to **farm wild grass on Route 2
+  for XP** — see `docs/FARM_PLAN.md`.
 - **ROM:** `rom/white.nds` — Pokémon White (USA, Europe) (NDSi Enhanced), code `IRAO`,
   268,435,456 bytes (256 MiB),
   sha256 `b288bb061fd646894f5059f55cd0a1efb13b4f0cfd3d9e06e9e42a5bd9431ac6`. Not in git.
+  **2026-12-19: a byte-matching ROM copy is in hand — a typed Gen 5 RAM reader (SoulSilver-style state) is
+  being built, so OCR is no longer needed.**
 - **Tools:** Java 21 (`/opt/homebrew/opt/openjdk@21/bin/java`); patched ai-plays-online built from `main` +
-  `patches/screen-mcp.patch`; MCP client `tools/mcp_client.py`; OCR `tools/ocr.py`.
-  MCP on `http://127.0.0.1:3333/mcp`; app data in `~/.ai-plays-online/`; save `~/.ai-plays-online/saves/white.dsv`
-  (last save backup: `evidence/save-2026-12-16-0231.dsv`, from the bedroom before leaving the house).
-- **Game:** player `AAAAAAA`, Tepig Lv 6 (Tackle, Tail Whip; Ember at Lv 7), Nuvema Town outside the player's
-  house, 0 badges. Got the Xtransceiver from Mom. Progress after the last in-game save is not saved yet —
-  save soon.
-- **Next step:** follow Bianca into her house on the west/south-west side of town (required father scene),
-  then go to Professor Juniper's lab (north-west) for the Pokédex and Town Map. Then Route 1 (5 Poké Balls),
-  Accumula Town, Striaton City, Dreamyard (Pansage), Striaton Gym (Cress) for badge 1.
-- **Docs to read before playing:** `docs/GAME_INFO.md` (facts, controls, shops, missables) and
-  `docs/BEAT_PLAN.md` (team plan, stage-by-stage route, boss counters, story gates).
+  `patches/screen-mcp.patch` (includes `read_memory`); MCP client `tools/mcp_client.py`; OCR `tools/ocr.py`;
+  Gen 5 RAM reader `tools/gen5ram.py` (`tools/gen5data.json`); ROM map/collision reader `tools/g5rom.py`;
+  ROM-path walker `tools/g5nav.py travel X Y`; text skipper `tools/g5skip.py` (RAM text + OCR gate, run with
+  the Vision venv python); RAM-only driver `tools/agent/w5fast.py`; farm/heal loop `tools/agent/w5farm.py`.
+  Screen MCP on `http://127.0.0.1:3333/mcp`; app data in `~/.ai-plays-online/`; save `~/.ai-plays-online/saves/white.dsv`.
+- **Game:** new game as **BUFFY**, 0 badges; **Tepig Lv 10** (Tackle 33/35, Tail Whip 30/30, Ember 24/25,
+  Odor Sleuth 40/40; 11/33 HP, exp 570, Impish) + **Lillipup Lv 3** (Leer, Tackle; 15/15 HP, exp 57).
+  Beat Bianca, Cheren, Mom's Xtransceiver scene, Nuvema lab, Route 1 (caught Lillipup), Route 2 grass.
+  Now in **Accumula Gate** (zone 320, tile 15,6); money 4612; Pokédex 6; play time 12:42.
+  In-game save 2026-12-19 6:00 at Accumula Gate ("Saving..." completed); backup `evidence/save-2026-12-19-0600.dsv`.
+- **Thorough-run plan:** clear every accessible trainer one by one; no wild grinding/farming; collect every
+  Rare Candy and save them for League prep; catch higher-level/evolved Pokemon with Great/Ultra Balls (Master
+  Ball only for Zekrom); save before and after every battle/capture; save money; copy save to `evidence/`
+  after each badge and before the League. Details and checklists: `docs/THOROUGH_RUN_PLAN.md`, `walkthroughs.md`.
+- **Next step:** the typed Gen 5 RAM reader is being built in another chat (byte-matching ROM). When it is
+  live: heal at the Accumula Center (Tepig 11/33 HP) and run the Route 2 grass farm loop per `docs/FARM_PLAN.md`
+  (Tepig L10 → L15/17), then the Route 2 trainers and the Striaton Gym. Open question: the gate warp
+  (320, 15,4–15,6) → 397 did not trigger in my probes.
+- **Docs to read before playing:** `docs/THOROUGH_RUN_PLAN.md`, `docs/GAME_INFO.md`, `docs/BEAT_PLAN.md`,
+  `walkthroughs.md`, `notes/NOTES.md`.
 
 ## Files
 
@@ -36,15 +48,89 @@ update "Current status" below.** Keep it short: date, done, next. The in-game no
 | `CHANGELOG.md` | This file — status + history |
 | `docs/GAME_INFO.md` | Game facts: controls, mechanics, TMs, items, missables, level curve, sources |
 | `docs/BEAT_PLAN.md` | How to beat the game: team plan, stage-by-stage route, boss counters, story gates |
+| `docs/FARM_PLAN.md` | Route 2 wild-grass XP farming research: exp math, target levels, battle + heal loop |
 | `notes/NOTES.md` | In-game notes: team, places, badges, next goal |
 | `evidence/` | Proof: logs, screenshots, save backups |
 | `run.sh` | Starts the patched app: `./run.sh rom/white.nds` |
 | `patches/screen-mcp.patch` | Screen MCP server patch for ai-plays-online |
-| `tools/` | MCP client, OCR, build script |
+| `tools/` | MCP client, OCR, Gen 5 RAM reader (`gen5ram.py`), build script |
 
 App data folder (outside project): `~/.ai-plays-online/` — cores, saves, run logs.
 
 ## Log (newest first)
+
+### 2026-12-19 — farm research (docs/FARM_PLAN.md), heal script w5farm.py, saved at Accumula Gate; byte-matching ROM → typed reader; repo buffy-beats-pokemon-white
+- New script `tools/agent/w5farm.py`: `heal()` (319 → gate 320 → 397 → Center 398 → nurse → back), `farm()`
+  (grass bounce + A-spam battle), `battle()`. Uses `tools/agent/w5fast.py` RAM-only driver (`pos`, `state`,
+  `step`, `goto` with learned-block overlay `.w5_blocked.txt`; learned `319,748,641`).
+- Heal trip got from Route 2 into the gate (zone 320, landed (1,4)); the gate's east warp strip
+  (320, 15,4–15,6 → 397) did not trigger while walking every strip tile — open issue for the typed-reader
+  session.
+- Tepig reached Lv 10 (exp 570, 11/33 HP, Ember 24/25 PP); no potions in bag.
+- **Saved in-game at Accumula Gate**, 12/19/2026 6:00 (X → SAVE → YES; "Saving..." completed), Pokédex 6,
+  play time 12:42. Backup `evidence/save-2026-12-19-0600.dsv`.
+- User obtained a **byte-matching ROM copy** → a typed Gen 5 RAM reader (SoulSilver-style) is being built in
+  another chat; **OCR retired**.
+- Added `docs/FARM_PLAN.md`; README / notes updated; `.gitignore` ignores `__pycache__` and the learned
+  block file.
+- Repo created: https://github.com/mrfentmen/buffy-beats-pokemon-white
+
+### 2026-12-19 — ROM collision maps (g5rom.py), ROM-path travel, text skipper (g5skip.py); caught Lillipup
+- `tools/g5rom.py`: reads Gen 5 map data straight from `rom/white.nds` — zone headers (a/0/1/2, 427 x 0x30),
+  map matrices (a/0/0/9, fmt 1 overworld cells + fmt 0 interiors) and map containers (a/0/0/8, WB/GC/NG/RD
+  permission sections); collision = tile flags & 1. `zone <id> --render` prints the 32x32 grid; `path` BFS;
+  `locate`, `blocked`, `path` importable. Checked against the walked `tools/maps/389.json` (the mismatches
+  were that probe's own errors: a house-interior blob marked walk and NPC-blocked tiles marked blocked).
+- `tools/g5nav.py`: `travel X Y` walks the BFS path from g5rom using fast position reads (one read_memory of
+  0x0224F92C); `loc()` no longer calls the full gen5ram.state().
+- `tools/g5skip.py`: text/cutscene skipper — OCR gate on the screens (stops on YES/NO/FIGHT/BAG/POKéMON/RUN
+  tokens) plus RAM message-buffer (0x0225B044) change tracking; presses A hold 2 / settle 10. Works with the
+  Vision venv python. Tested: skipped the Pokédex box in 2 presses; refused to press in the battle menu.
+- Played: beat wild Lillipup (Tackle), caught it with a Poké Ball (4 left; Lillipup Lv 3 in party, dex #12),
+  skipped the nickname screen (keyboard OK), saved in-game on Route 1 at 3:51 (backup
+  `evidence/save-2026-12-19-0351.dsv`). Beat a wild Patrat (Tepig Lv 7, learned Ember, 8/26 HP).
+- Next step: north on Route 1 -> Accumula Town (Center heal, N battle) -> Route 2.
+
+### 2026-12-19 — Gen 5 RAM reader (tools/gen5ram.py) on top of MCP `read_memory`
+- Added `read_memory` to the screen MCP server (ScreenMcpServer.kt, patch updated, jar rebuilt, app restarted):
+  reads main RAM `0x02000000..0x023FFFFF` (1..4194304 bytes) and returns hex.
+- Wrote `tools/gen5ram.py` + `tools/gen5data.json` (Ironmon Black/White species/move/location tables).
+  White addresses = Black + 0x20 (NDS-Ironmon-Tracker): party count `0x022349D0`, mons `0x022349D4` (6 x 220,
+  PK5 decrypt), name `0x02234FD0`, money `0x0223CDCC`, badges `0x0223CDD0`, zone `0x022592D2`, parent
+  `0x022592D4`, position `0x0224F92C` (zone; X +6, Z +10, Y +14).
+- Verified live: BUFFY, ¥4000, 0 badges, zone 390 (parent 389 Nuvema Town), Tepig Lv 6 HP 23/23 Impish,
+  Tackle/Tail Whip PP 35/30, stats 13/11/9/10/11.
+- Live test 2026-12-19: each step changes X/Y by 1 (left X-1, right X+1, down Y+1, up Y-1); the house door
+  switched zone 390 -> 389 "Nuvema Town" and re-entering switched back to 390 (6,10). Indoor zones use small
+  tile coords (e.g. 3,9); outdoor Nuvema Town uses large world coords (782,749) that still step by 1 — use
+  deltas + zone id for location. `gen5ram.py dump FILE` writes the 4 MiB snapshot fine.
+- Next step: play through the house/outdoor (Bianca's house, Juniper lab) using `gen5ram.py state` for state.
+
+### 2026-12-19 — Both bedroom rivals beaten; Mom healed + Xtransceiver; outside Nuvema house
+- Beat Bianca's Snivy and Cheren's Oshawott in the bedroom (Tepig Lv 6).
+- Mom healed Tepig and gave the Xtransceiver; saved at Nuvema Town (0 badges, play time 1:00; backup
+  `evidence/save-2026-12-19-0134.dsv`); walked outside the front door.
+- Next step: follow Bianca to her house (southwest), then Professor Juniper's lab (northwest).
+
+### 2026-12-19 — BUFFY intro done, Tepig chosen, rivals beaten, first save
+- Started the fresh thorough run as **BUFFY**; chose Tepig and beat both Bianca's Snivy and Cheren's Oshawott.
+- First in-game save at Nuvema Town bedroom (0 badges, play time 0:21 → later 1:00). (Earlier guest-mode name vanished because it never saved.)
+- Next step: finish Mom's scene and leave the house.
+
+### 2026-12-19 — Fresh thorough run started (BUFFY)
+- User requested a clean new game and self-naming; started NEW GAME and entered **BUFFY**.
+- Added `docs/THOROUGH_RUN_PLAN.md` (thorough route, all trainers, no wild grinding, capture policy, Rare
+  Candy checklist, save-before/after-battle and money rules); expanded `walkthroughs.md` with the in-order
+  thorough walkthrough; updated `CONTINUE_PROMPT.md`, `README.md`, and `notes/NOTES.md`.
+- Harness started from `tools/app/ai-plays-online-screen-mcp.jar` on port 3333; progress is at Professor
+  Juniper's intro/name entry. Old `AAAAAAA` save is intentionally superseded (not yet overwritten).
+- Next step: finish intro, get Tepig, beat Bianca and Cheren, save in-game, then Stage 0/A.
+
+### 2026-12-16 — Screen MCP fast-forward enabled
+- Screen-only MCP server now turns emulator fast-forward on at startup and exposes a `fast_forward` tool (`{"enabled":true|false}`); `get_state` reports `fast_forward`.
+- Rebuilt `tools/app/ai-plays-online-screen-mcp.jar` and updated `patches/screen-mcp.patch`; verified the patch applies to the pinned commit with `git apply --check`.
+- Effect: press/hold/wait settle frames run without 60 fps pacing sleeps while an `act` is executing. The game still pauses while the agent thinks (`pauseWhileThinking=true`). Restart the harness if it was already running.
+- Next step unchanged: follow Bianca to her house, then the lab.
 
 ### 2026-12-16 — Audit fixes: docs corrected, OCR CLI restored, build pinned, run.sh tested
 - Fixed docs: removed post-game Seven Sages TMs (TM75 Swords Dance, TM01 Hone Claws) from pre-League plans;

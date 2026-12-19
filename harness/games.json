@@ -1,0 +1,17 @@
+{
+  "games": [
+    {
+      "id": "pokemon-white",
+      "title": "Pokémon White",
+      "gameCode": "IRAO",
+      "romTitle": "POKEMON W",
+      "agent": "SCREEN",
+      "objective": "Play Pokémon White like a good player: follow the story, talk to people to learn where to go, explore new places, win battles, catch Pokémon, keep the team healthy, and save often.",
+      "conventions": "How the game works: a D-pad press turns you to face that direction if you weren't already, otherwise it walks one tile. A talks to or examines what you are facing and advances text; a message box must be advanced with A until it closes. B cancels and backs out of menus and screens. Walking onto stairs, doors and ladders (exits) takes you to another place; for exit mats at the edge of a room, stand on them and press towards the edge. People walk around and block the way. X opens the menu (START does not); save from X -> SAVE. In battle touch FIGHT then the move slot. When asked \"Launch C-Gear communications?\", answer No. If a way is blocked or you bump into the same wall twice, do not press that direction again: re-read the exits and people around you and try another. PCs, TVs and bookshelves are optional; the story moves forward by talking to people and going to new places.",
+      "touch": true,
+      "preferredCore": "desmume",
+      "tested": "screen MCP; boot, starter, first rival battles",
+      "walkthroughId": "pokemon-white"
+    }
+  ]
+}

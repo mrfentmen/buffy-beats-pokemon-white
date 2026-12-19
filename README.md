@@ -1,13 +1,18 @@
-# DeepSeek Beats Pokémon White
+# Buffy Beats Pokémon White
 
 An AI agent plays **Pokémon White (Nintendo DS)** from a new game and tries to enter the Hall of Fame.
 
-**Status: run in progress (0 badges, Nuvema Town).** See [CHANGELOG.md](CHANGELOG.md) for the latest state
-and [notes/NOTES.md](notes/NOTES.md) for in-game notes.
+**Status: 2026-12-19 restart — new game as BUFFY, 0 badges.** See [CHANGELOG.md](CHANGELOG.md) for the latest state,
+[notes/NOTES.md](notes/NOTES.md) for in-game notes, and [docs/THOROUGH_RUN_PLAN.md](docs/THOROUGH_RUN_PLAN.md)
+for the thorough-run rules, Rare Candy checklist, and save/money/capture policy.
 
 **Game research and plan:**
 - [docs/GAME_INFO.md](docs/GAME_INFO.md) — controls, saving, healing, shops, TMs, missables, level curve, boss teams, sources.
 - [docs/BEAT_PLAN.md](docs/BEAT_PLAN.md) — team plan, stage-by-stage route, gym/League counters, story gate checklist.
+- [docs/THOROUGH_RUN_PLAN.md](docs/THOROUGH_RUN_PLAN.md) — 2026-12-19 thorough-run plan (all trainers, no wild
+  grinding, high-level captures, saves before/after battles, Rare Candy and money discipline).
+- [docs/FARM_PLAN.md](docs/FARM_PLAN.md) — Route 2 wild-grass XP farming research: exp math, target levels,
+  battle + heal loop.
 
 ## How it plays
 
@@ -18,6 +23,9 @@ and [notes/NOTES.md](notes/NOTES.md) for in-game notes.
   - `get_state` returns both DS screens as PNG pictures, the action list and the last action report.
   - `act` sends raw buttons, holds, waits or touch taps and returns the new screens and which screen changed.
   - `screenshot` returns the two screens only.
+  - `fast_forward` toggles emulator fast-forward.
+  - `read_memory` reads main RAM (`0x02000000..0x023FFFFF`, 1..4194304 bytes) — the raw feed for the Gen 5 RAM reader.
+- `tools/gen5ram.py` decodes Pokémon White live RAM through `read_memory`: trainer name, money, badge bitfield, zone + parent zone + raw map position X/Y (1 per step; small tile coords indoors, larger world coords outdoors), and the party with PK5 decryption (species, nickname, level, HP/status, moves + PP, stats, nature, ability, held item). Static tables (species, moves, Black/White location names) are in `tools/gen5data.json`.
 - The agent talks to the server with `tools/mcp_client.py` (Python stdlib only). Images are saved under `tools/.mcp_images/`.
 - `tools/ocr.py` reads text from the saved screens with macOS Vision (on-device, optional). It needs `pillow` and `pyobjc-framework-Vision`; on this Mac the existing local little-brother venv has both.
 - Emulator: DeSmuME libretro core (downloaded by the app into `~/.ai-plays-online/cores/`).
@@ -38,6 +46,7 @@ and [notes/NOTES.md](notes/NOTES.md) for in-game notes.
 | `CHANGELOG.md` | Live status + session history |
 | `docs/GAME_INFO.md` | Game facts: controls, mechanics, TMs, items, missables, level curve |
 | `docs/BEAT_PLAN.md` | How to beat the game: team, route stages, boss counters, story gates |
+| `docs/FARM_PLAN.md` | Route 2 wild-grass XP farming research: exp math, target levels, battle + heal loop |
 | `CONTINUE_PROMPT.md` | Prompt used to resume in a new chat |
 | `notes/NOTES.md` | In-game notes: team, badges, next goal |
 | `run.sh` | Starts the patched harness with the local ROM |
@@ -45,6 +54,8 @@ and [notes/NOTES.md](notes/NOTES.md) for in-game notes.
 | `tools/build_app.sh` | Clones upstream, applies the patch, builds the jar |
 | `tools/mcp_client.py` | Tiny MCP client (Python stdlib only) |
 | `tools/ocr.py` | macOS Vision OCR for saved screens |
+| `tools/gen5ram.py` | Gen 5 RAM reader (`state` / `dump`) over the MCP `read_memory` tool |
+| `tools/gen5data.json` | Species, move and Black/White location-name tables for the reader |
 | `evidence/` | Run logs, screenshots, saves, proof |
 
 ## Setup (to reproduce)
