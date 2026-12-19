@@ -11,8 +11,8 @@ for the thorough-run rules, Rare Candy checklist, and save/money/capture policy.
 - [docs/BEAT_PLAN.md](docs/BEAT_PLAN.md) — team plan, stage-by-stage route, gym/League counters, story gate checklist.
 - [docs/THOROUGH_RUN_PLAN.md](docs/THOROUGH_RUN_PLAN.md) — 2026-12-19 thorough-run plan (all trainers, no wild
   grinding, high-level captures, saves before/after battles, Rare Candy and money discipline).
-- [docs/FARM_PLAN.md](docs/FARM_PLAN.md) — Route 2 farm plan: Gen V exp math, KO budget (~52 to L15), battle + RUN rules, heal loop, pre-flight checklist.
-- [docs/CATCH_KILL_PLAN.md](docs/CATCH_KILL_PLAN.md) — catch ledger, kill ledger (Route 2 → Cress order, Stage B–K bosses), ball and money plan.
+- [docs/FARM_PLAN.md](docs/FARM_PLAN.md) — **speed plan**: Route 2 farm cut (0 KOs default, 12 safety, 22 cap), Striaton path simulation, Audino budget after badge 1, heal runbook, reader pre-flight checklist.
+- [docs/CATCH_KILL_PLAN.md](docs/CATCH_KILL_PLAN.md) — **speed roster**: 5 core catches + Zekrom, required-only kill order (Route 2 → Cress, Stage B–K bosses), skip list, ball and money plan.
 
 ## How it plays
 
@@ -47,8 +47,8 @@ for the thorough-run rules, Rare Candy checklist, and save/money/capture policy.
 | `CHANGELOG.md` | Live status + session history |
 | `docs/GAME_INFO.md` | Game facts: controls, mechanics, TMs, items, missables, level curve |
 | `docs/BEAT_PLAN.md` | How to beat the game: team, route stages, boss counters, story gates |
-| `docs/FARM_PLAN.md` | Route 2 farm plan: Gen V exp math, KO budget, battle + RUN rules, heal loop, pre-flight checklist |
-| `docs/CATCH_KILL_PLAN.md` | Catch ledger, kill ledger, ball and money plan |
+| `docs/FARM_PLAN.md` | Speed plan: farm cut (0 KOs default), level simulation, Audino budget, heal runbook, pre-flight checklist |
+| `docs/CATCH_KILL_PLAN.md` | Speed roster: core catches, required kills, skip list, ball and money plan |
 | `CONTINUE_PROMPT.md` | Prompt used to resume in a new chat |
 | `notes/NOTES.md` | In-game notes: team, badges, next goal |
 | `run.sh` | Starts the patched harness with the local ROM |
@@ -77,7 +77,7 @@ for the thorough-run rules, Rare Candy checklist, and save/money/capture policy.
 | New game + starter (Tepig, Lv 6) | done |
 | First rival battles (Bianca, Cheren) | won |
 | Xtransceiver from Mom, outside house | done |
-| Route 2 grass farm (Tepig L10 → L15/17) | planned — blocked on typed RAM reader live |
+| Speed mode: Route 2 farm cut (0 KOs default) | planned — blocked on typed RAM reader live |
 | Trio Badge (Striaton gym) | 0 / 8 badges |
 | Elite Four + N + Ghetsis | not started |
 | Hall of Fame | not yet |

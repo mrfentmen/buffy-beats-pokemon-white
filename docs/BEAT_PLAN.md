@@ -1,5 +1,9 @@
 # How to Beat Pokémon White — Run Plan
 
+> **Speed mode (2026-12-19):** the goal is to be first — skip optional trainers, optional areas and item sweeps;
+> fight only required battles and on-path gates. The boss tables and routes below remain the reference.
+> Farm/level budget: `docs/FARM_PLAN.md`; catch/kill roster: `docs/CATCH_KILL_PLAN.md`.
+
 Target: **first Hall of Fame entry** (Elite Four -> N's Castle -> catch Zekrom -> beat N -> beat Ghetsis ->
 credits). Alder is post-game only and is an optional stretch goal. See `docs/GAME_INFO.md` for facts and
 sources.

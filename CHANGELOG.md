@@ -9,8 +9,9 @@ update "Current status" below.** Keep it short: date, done, next. The in-game no
 ## Current status (updated 2026-12-19)
 
 - **Phase:** 3 of 6 — playing a **fresh new game as BUFFY** (2026-12-19 user override; old `AAAAAAA` save
-  abandoned). Thorough-run rules apply, except the 2026-12-19 user request to **farm wild grass on Route 2
-  for XP** — see `docs/FARM_PLAN.md`.
+  abandoned). **Speed mode is active (2026-12-19 user: speed first — we want to be first):** required battles
+  only, skip optional trainers/areas/items, no thorough clears; the Route 2 grass farm is **cut** (0 KOs
+  default, ≤22 safety) — see `docs/FARM_PLAN.md` v3 and `docs/CATCH_KILL_PLAN.md` (speed roster).
 - **ROM:** `rom/white.nds` — Pokémon White (USA, Europe) (NDSi Enhanced), code `IRAO`,
   268,435,456 bytes (256 MiB),
   sha256 `b288bb061fd646894f5059f55cd0a1efb13b4f0cfd3d9e06e9e42a5bd9431ac6`. Not in git.
@@ -33,10 +34,10 @@ update "Current status" below.** Keep it short: date, done, next. The in-game no
   Ball only for Zekrom); save before and after every battle/capture; save money; copy save to `evidence/`
   after each badge and before the League. Details and checklists: `docs/THOROUGH_RUN_PLAN.md`, `walkthroughs.md`.
 - **Next step (planning finished; no game input until the typed reader is live):** work the pre-flight checklist
-  in `docs/FARM_PLAN.md` §9 on the isolated copy (Run, level-up move prompt, gate warp 320→397, heal NPC),
-  back up the live save, then run the Route 2 grass farm (52 KOs → Tepig L15; ~101 → L17; loop and budget in
-  `docs/FARM_PLAN.md`) and the ordered Route 2 → Cress runbook in `docs/CATCH_KILL_PLAN.md`.
-  Full catch ledger / kill ledger / money plan: `docs/CATCH_KILL_PLAN.md`.
+  in `docs/FARM_PLAN.md` §6 on the isolated copy (attack, Run, level-up prompt, gate warp 320→397, heal NPC,
+  **trainer battle**), back up the live save, then run the §7 ordered runbook: heal at the Accumula Center →
+  Route 2 trainers → Bianca → Dreamyard (Pansage) → school Cheren → gym trainers → Cress, with **0 grass KOs**
+  (safety cap 22). Level math + Audino budgets: `docs/FARM_PLAN.md`; catches + required kills: `docs/CATCH_KILL_PLAN.md`.
 - **Docs to read before playing:** `docs/FARM_PLAN.md`, `docs/CATCH_KILL_PLAN.md`, `docs/THOROUGH_RUN_PLAN.md`,
   `docs/GAME_INFO.md`, `docs/BEAT_PLAN.md`, `walkthroughs.md`, `notes/NOTES.md`.
 
@@ -61,6 +62,17 @@ update "Current status" below.** Keep it short: date, done, next. The in-game no
 App data folder (outside project): `~/.ai-plays-online/` — cores, saves, run logs.
 
 ## Log (newest first)
+
+### 2026-12-19 — speed mode re-plan (no game input): Route 2 farm cut to 0 KOs, Audino-only farming after badge 1
+- User: speed is the priority (first to finish). Speed mode supersedes thorough-run clearing: required battles
+  only, skip optional trainers/items/areas/backtracks, core catches only, checkpoint saves.
+- Simulated the Striaton path with the Gen V scaled formula (BW starter base EXP 28, Panpour 63, trainer ×1.5):
+  with **0 Route 2 KOs** Tepig is L14 by Cress (exp 1954, 81 short of L15) — Pansage L10 handles Panpour.
+  12 KOs → L15 right after Cress; 22 KOs → L15 at Tia (Flame Charge for Cress). Default 0, safety 12, cap 22.
+- After badge 1 only shaking-grass Audino is worth farming: 531 XP at Lp15 (vs 22.9 for a Route 2 wild),
+  989 at Lp30, 2,954 at Lp42 on Victory Road. Level-band Audino budgets added (L15→20 ≈ 7; L40→50 ≈ 21).
+- Rewrote `docs/FARM_PLAN.md` (v3 speed) and `docs/CATCH_KILL_PLAN.md` (5 core catches + Zekrom; boss-only
+  kill ledger; skip list; money plan). Superseded banners on THOROUGH_RUN_PLAN; speed notes on BEAT_PLAN/README.
 
 ### 2026-12-19 — planning deep-dive (no game input): corrected farm math, catch/kill ledger, ordered runbook
 - Corrected the Route 2 farm math to the Gen V scaled EXP formula: ~36 EXP/KO at Lv 10 down to ~23 at Lv 15 →

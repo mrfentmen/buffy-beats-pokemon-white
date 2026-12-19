@@ -1,5 +1,9 @@
 # Pokémon White — Thorough Run Plan (2026-12-19)
 
+> **SUPERSEDED for play — speed mode is active (2026-12-19 user: speed first, we want to be first).**
+> The "clear every trainer" rule, item sweeps, Rare Candy hunts and the Route 2 farm are OFF. Keep this file
+> for reference only. Active plans: `docs/FARM_PLAN.md` (v3 speed) and `docs/CATCH_KILL_PLAN.md` (speed roster).
+
 This run replaces the earlier casual plan. Target is still the **first Hall of Fame entry**
 (8 badges -> Elite Four -> N's Castle -> catch Zekrom -> N -> Ghetsis -> credits).
 Player name: **BUFFY**. New game from scratch. All old progress is discarded.
@@ -12,8 +16,8 @@ Player name: **BUFFY**. New game from scratch. All old progress is discarded.
   walking it fully and checking every trainer and item.
 - **No wild grinding / no farming:** never pace in grass, never farm Audino, never re-battle for levels.
   XP comes from the planned trainer clears, mandatory encounters, Exp. Share and the Lucky Egg.
-  **Override (2026-12-19 user request):** one wild-grass farm is allowed — Route 2 tall grass, Tepig L10→L15/17
-  (`docs/FARM_PLAN.md`). Nothing else is farmed; everything after follows the normal rules.
+  **Override (2026-12-19):** superseded by speed mode — Route 2 grass farm cut to 0 KOs default (safety cap 22);
+  after badge 1 only shaking-grass Audino is farmed, and only if a level gap blocks a boss (`docs/FARM_PLAN.md`).
 - **Capture over grind:** when a needed team member appears, catch a higher-level or evolved form with
   Great/Ultra Balls instead of raising a low-level one. Take the best available level/evolution window.
   Master Ball is reserved for **Zekrom** only.

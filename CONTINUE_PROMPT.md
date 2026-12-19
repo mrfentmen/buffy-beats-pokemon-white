@@ -7,7 +7,7 @@ Paste this into a new chat to continue the challenge:
 Continue the Pokémon White AI challenge. Work in `/Users/test/Desktop/pokemon-white`.
 
 1. Load the `caveman` and `ponytail` skills first (see `AGENTS.md` in the parent folder).
-2. Read `CHANGELOG.md` first. Then read `docs/FARM_PLAN.md`, `docs/CATCH_KILL_PLAN.md`, `docs/THOROUGH_RUN_PLAN.md`, `docs/GAME_INFO.md`, `docs/BEAT_PLAN.md`, `walkthroughs.md`, and `notes/NOTES.md`.
+2. Read `CHANGELOG.md` first. Then read `docs/FARM_PLAN.md`, `docs/CATCH_KILL_PLAN.md`, `docs/GAME_INFO.md`, `docs/BEAT_PLAN.md`, `walkthroughs.md`, and `notes/NOTES.md`. **Speed mode is active (2026-12-19):** required battles only, skip optional trainers/areas/items, no Route 2 grass farm by default (0 KOs; 12 safety, 22 cap), Audino only after badge 1 — `docs/FARM_PLAN.md` §0/§2. `docs/THOROUGH_RUN_PLAN.md` is reference only.
    Pick up at "Next step" in `CHANGELOG.md`. Do not start over. The 2026-12-19 user override restarts the run
    as a new game named **BUFFY** under the thorough-run rules (all trainers, no wild grinding, collect Rare
    Candies and save them for the League, capture high-level/evolved Pokemon with Ultra/Master Balls, save

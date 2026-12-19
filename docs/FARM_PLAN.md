@@ -1,178 +1,164 @@
-# Farm plan — Route 2 tall grass (v2, 2026-12-19)
+# Speed plan — Route 2 farm cut, level budget, runbook (v3, 2026-12-19)
 
-Status: **planning only — do not send game input yet.** Blocked on the typed Gen 5 RAM reader
-(`tools/agent/w5ram.py`) finishing its isolated verification and going live. Pre-flight checklist in §9.
+Status: **planning only — do not send game input yet.** Waiting on the typed Gen 5 RAM reader
+(`tools/agent/w5ram.py`) to go live; pre-flight in §6.
 
-## 0. Where we are (06:00 save)
+## 0. Speed doctrine (what changed)
 
-- Zone **320 Accumula Gate**, tile (15, 6) — between Route 2 (319) and Accumula Town (397).
-- **Tepig Lv 10**: 11/33 HP, exp 570, Impish. Moves: Tackle 33/35 · Tail Whip 30/30 · Ember 24/25 · Odor Sleuth 40/40.
-- **Lillipup Lv 3**: 15/15 HP; Leer, Tackle — untrained backup, not part of this loop.
-- Money 4612 · 0 badges · Pokédex 6 · play time 12:42 · bag: no Potions.
-- Backup save: `evidence/save-2026-12-19-0600.dsv`.
+**Speed is the priority — we want to be first.** Speed mode supersedes the thorough-run rules:
 
-## 1. Goal
+- **Required battles only.** Fight story/gate battles and on-path trainers that cannot be walked around; skip
+  optional trainers, optional areas, item sweeps, Dowsing MCHN detours and Rare Candy hunts.
+- **No normal-grass farming.** Route 2 grass pays ~35.6 EXP/KO at Lv 10 down to ~22.9 at Lv 15 (Gen V scaled
+  formula). After the Trio Badge, **shaking-grass Audino** pays ~530–990 EXP per KO (10–20×). Farm only when a
+  level gap actually blocks a boss, and then with Audino.
+- **Minimal team.** 5 core catches + Zekrom (see `docs/CATCH_KILL_PLAN.md`); skip every optional catch.
+- **Checkpoint saves only** (before bosses/captures, after badges, on stop) instead of after every battle.
+- Every optional battle costs ~15–30 act calls of text/turns. The old 52-KO Route 2 farm was ~600–1000 calls;
+  cutting it is the single biggest time save available.
 
-| Target | Why | KOs from now |
-|---|---|---:|
-| **Tepig Lv 15** (minimum) | Learns **Flame Charge** (50 BP physical Fire, STAB, +1 Spe) | ~52 |
-| **Tepig Lv 17** (stretch) | Evolves to **Pignite** (big stat jump; learns Arm Thrust on evolution) | ~101 |
+## 1. State (06:00 save)
 
-Stop at **Lv 15** and let Route 2's trainers, Bianca, Cheren, the school, Dreamyard and the Striaton Gym carry
-Tepig to 17 — trainer battles pay ×1.5 EXP and cost nothing extra. Push the grass to 17 only if it is still
-short after those.
+- Zone **320 Accumula Gate**, tile (15, 6).
+- **Tepig Lv 10**: 11/33 HP, exp 570, Impish. Tackle 33/35 · Tail Whip 30/30 · Ember 24/25 · Odor Sleuth 40/40.
+- **Lillipup Lv 3**: 15/15 HP; untrained tag-along.
+- Money 4612 · 0 badges · Pokédex 6 · play time 12:42 · bag: no Potions. Backup `evidence/save-2026-12-19-0600.dsv`.
 
-## 2. Wild table (Route 2 grass)
+## 2. Farm budget — **0 KOs** (default)
 
-| Species | Rate | Level | Type | Base EXP | Moves at these levels |
-|---|---:|---:|---|---:|---|
-| Patrat | 40 % | 4–7 | Normal | 51 | Tackle, Leer; **Bite at Lv 6–7** |
-| Lillipup | 40 % | 4–7 | Normal | 55 | Leer, Tackle, Odor Sleuth |
-| Purrloin | 20 % | 4–5 | Dark | 56 | Scratch, Growl |
+Path simulation: Gen V scaled formula, trainer ×1.5; BW base EXP Snivy/Oshawott **28**, Patrat 51, Lillipup 55,
+Purrloin 56, Panpour **63**. Order: 3 Route 2 trainers → Bianca → school Cheren → gym trainers Maxwell, Tia → Cress.
 
-Nothing resists Fire. The only meaningful hit is **Bite from a Lv 6–7 Patrat** (~8–11 damage); the rest is
-2–5 damage. (Source: Bulbapedia Unova Route 2; Serebii Pokéarth.)
+**0 grass KOs (default):**
 
-## 3. EXP math — Gen V scaled formula
+| Fight | Tepig after |
+|---|---|
+| Jimmy Patrat 7 | L10, exp 650 |
+| Mali Purrloin 7 | L10, 738 |
+| Roland Lillipup 7 | L11, 825 |
+| Bianca Lillipup 6, Snivy 7 | L11, 925 |
+| Cheren Oshawott 8, Purrloin 8 | L12, 1071 |
+| Maxwell Lillipup 11 | L12, 1240 |
+| Tia Patrat 10, Purrloin 10 | L13, 1504 |
+| Cress Lillipup 12 | L14, 1689 |
+| Cress Panpour 14 | L14, 1954 (81 short of L15) |
 
-`EXP = floor( (b × L / 5) × ((2L + 10) / (L + Lp + 10))^2.5 ) + 1`
+Grass-KO options (same fight list):
 
-- b = species base EXP, L = enemy level, Lp = Tepig level. Wild battle (×1), one participant (×1), no held item.
-- The level-difference term is why **farming slows as Tepig grows**: ~36 EXP per KO at Lv 10, only ~23 at Lv 15.
-  (v1 of this doc assumed a flat ~55/KO; that ignored the term. Corrected here.)
+| Route 2 grass KOs | Tepig at Cress | After Cress | Cost |
+|---:|---|---|---|
+| **0 (default)** | L13–14 | L14 (1954) | free; Pansage L10 beats Panpour |
+| 12 (safety) | L14 | L15 | ~18 Embers, 1 Center trip |
+| 22 (hard cap) | L14–15 | L15 | Flame Charge learned at Tia; 2 Center trips |
+| 35 / 52 / 101 (old v2) | — | L16 / L17 / — | do not do |
 
-Per-KO EXP by encounter (wild, single participant):
+**Decision: default 0 KOs.** Walk around grass tiles where the path allows (grass steps are random encounters);
+any encounter that happens anyway is a free KO. If Cress looks risky (Tepig low, no heals), the safety option
+is **12 KOs → L12**; never more than 22.
 
-| Encounter | Lp 10 | Lp 11 | Lp 12 | Lp 13 | Lp 14 | Lp 15 | Lp 16 |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Patrat 4 | 20 | 18 | 17 | 15 | 14 | 13 | 12 |
-| Patrat 5 | 30 | 27 | 25 | 22 | 21 | 19 | 18 |
-| Patrat 6 | 41 | 37 | 34 | 31 | 29 | 26 | 24 |
-| Patrat 7 | 54 | 49 | 45 | 41 | 38 | 35 | 33 |
-| Lillipup 4 | 22 | 20 | 18 | 16 | 15 | 14 | 13 |
-| Lillipup 5 | 32 | 29 | 26 | 24 | 22 | 20 | 19 |
-| Lillipup 6 | 44 | 40 | 37 | 34 | 31 | 29 | 26 |
-| Lillipup 7 | 58 | 53 | 48 | 45 | 41 | 38 | 35 |
-| Purrloin 4 | 22 | 20 | 18 | 17 | 15 | 14 | 13 |
-| Purrloin 5 | 33 | 30 | 27 | 25 | 23 | 21 | 19 |
-| **Average per KO** | **35.6** | **32.3** | **29.5** | **27.0** | **24.9** | **22.9** | **21.2** |
+Note: after Cress Tepig is L14 (81 XP short of Flame Charge) — the next battle (Fennel's Dreamyard grunts)
+gives it immediately. No farming needed.
 
-Medium Slow thresholds (Tepig line) and cumulative KOs from exp 570:
+## 3. Optional safety farm loop (only if chosen)
 
-| Level | 11 | 12 | 13 | 14 | 15 | 16 | 17 |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Total exp | 742 | 973 | 1261 | 1612 | 2035 | 2535 | 3120 |
-| Need from 570 | +172 | +403 | +691 | +1042 | +1465 | +1965 | +2550 |
-| Avg KOs to reach | 5 | 12 | 22 | 35 | **52** | 74 | **101** |
-| Monte Carlo p10–p90 (20k runs) | – | – | – | 32–38 | **49–56** | 70–78 | **97–106** |
+- Bounce (748, 642) ↔ (749, 642); each step verified by `state()` position.
+- **Ember** while PP > 0; **Tackle** if Ember is 0; **Flame Charge** only if Lv 15+ already.
+- HP ≤ 35 % max → **Run** (verified entry from `state().screen.entries`); if Run fails, attack once.
+- Heal trip if HP < 50 % or Ember PP ≤ 5. 12 KOs ≈ 18 Embers (under one 25-PP bar), ~1 Center trip.
+- No Bag, no catching, no switching. Abort on any trainer battle or non-wild screen.
+- Save after the heal trip.
 
-**Budget: 52 KOs to Lv 15 (plan for 56); ~101 KOs to Lv 17 (plan for 106).**
+## 4. Heal trip — Accumula Pokémon Center (zone 398)
 
-## 4. Battle rules
+**First action after the reader is live: heal Tepig 11/33 at the Center** (also restores Ember PP). Route:
+319 → gate **320** → Accumula Town **397** → Center **398**.
 
-- **Move:** Lv 10–14 **Ember**; at Lv 15 the level-up prompt offers **Flame Charge** — accept and replace
-  **Odor Sleuth** (never drop Tackle or Ember). From then **Flame Charge** first, Ember as backup; if both fire
-  moves are at 0 PP, use Tackle and then heal.
-- ~1.5 casts per KO: Ember one-shots most Lv 4–5, two-shots Lv 6–7. 25 PP ≈ 16 KOs per bar; Flame Charge 20 PP
-  ≈ 15 KOs. Keep Tackle PP as the emergency reserve.
-- **Never** open the Bag, switch, catch, or touch the field menu. Wild battles only.
-- **HP rule:** if active HP **≤ 35 % max** at a move prompt → choose the **Run** entry (id per
-  `state().screen.entries` — verify in pre-flight). If Run fails → attack once more; never chain Run. After the
-  battle ends, heal trip (§6).
-- **After every battle:** read team HP/PP/level/exp from `state()`. If **HP < 50 % or Ember PP ≤ 5** → heal trip.
-  Otherwise keep bouncing.
-- **Text:** `advance_dialogue` / `settle` until `screen.kind == "overworld"`; never blind A-mash.
-- If the battle is not wild (trainer name, no Run, `kind` mismatch) → stop, `settle`, report; do not attack blindly.
+1. From the gate exit to Route 2 / 319, `go_to` the warp to 320 (`state()["exits"]`, `target_zone == 320`).
+2. In 320: `go_to` the warp to 397. ⚠ **OPEN v1 issue:** probes walked (15,4), (15,5), (15,6) and re-entered
+   (14,4) without the warp firing. `w5ram` now crosses warp outer edges with verified steps — re-test on the
+   isolated copy. Fallback: exit to 319, walk Route 2 side around to Accumula Town; record the working route.
+3. In 397: `go_to` (796, 658), step **up** onto the Center door (796, 657) → zone 398.
+4. In 398: `go_to` the nurse (`person:<id>`) → `interact` → advance → `choose("option:yes")` → advance →
+   **verify `team` HP == max_hp and PP == max_pp**.
+5. Exit: `go_to` (7, 19), step down → 397 → warp (768, 647) → 320 (1, 4) → 319 (760, 648).
+6. Save via `save_game()`, confirm `save_confirmed`.
 
-## 5. Loop algorithm (typed reader)
+## 5. Audino budget — only real farm after badge 1
 
-`s = state()` → must be `screen.kind == "overworld"`, zone 319, team as expected.
+Shaking grass opens after the Trio Badge. Audino: base EXP 390, wild, the large majority of shaking-grass
+encounters; a shaking patch appears about 10 % per 20 steps in normal grass and Repel does not remove it.
 
-```
-while Tepig.level < target:
-    if battle screen active:            # battle_action / battle_move / battle_message
-        battle()
-    else:
-        bounce()                        # one verified step between the two grass tiles
-```
+| Point | EXP per Audino |
+|---|---:|
+| Lp 15 vs Audino L10 | 531 |
+| Lp 20 vs Audino L12 | 552 |
+| Lp 25 vs Audino L15 | 670 |
+| Lp 30 vs Audino L20 | 989 |
+| Lp 42 vs Audino L40 (Victory Road) | 2,954 |
 
-- **Bounce:** `step("left")` ↔ `step("right")` between two grass tiles — (748, 642) and (749, 642) as recorded in
-  v1 — every step confirmed by the position read. If either tile is not walkable per ROM/state, pick a 2–3 tile
-  grass strip and record it in notes. Each step onto a grass tile rolls an encounter.
-- **battle():**
-  1. Read live battler HP/PP + species; confirm wild.
-  2. `attack(move="Flame Charge")` if Lv ≥ 15 else `attack(move="Ember")`; fall back to Tackle at 0 PP.
-  3. Loop `attack` + `settle` until back to overworld (handle the level-up prompt per §4).
-  4. Read team → heal trigger check (§4) → maybe heal trip (§6), then save.
-- **Stop:** Tepig reaches Lv 15 (or 17) → heal trip → save → copy save to `evidence/` → CHANGELOG/NOTES.
+Medium Slow EXP bands and Audino budget (if relying on Audino alone):
 
-## 6. Heal trip — Accumula Pokémon Center (zone 398)
-
-Route: 319 → gate **320** → Accumula Town **397** → Center **398**.
-
-1. From the grass `go_to` the zone-319 warp to 320 (find it in `state()["exits"]`: the warp whose
-   `target_zone == 320`; sidewalk tile ~(761, 647) → lands at (1, 4) in 320).
-2. In 320: `go_to` the warp to 397. ⚠ **OPEN — v1 probes walked (15,4), (15,5), (15,6) and re-entered (14,4);
-   the warp never fired.** `w5ram` now crosses a warp's outer edge with verified steps; re-test this gate on the
-   isolated copy before live. If it still fails, exit to 319 and walk the Route 2 side around to Accumula Town,
-   then record the working route here.
-3. In 397: `go_to` (796, 658), step **up** onto the Center door tile (796, 657) → zone 398.
-4. In 398: `go_to` the nurse (`person:<id>` from state) → `interact` → advance → `choose("option:yes")` →
-   advance to overworld → **verify team HP == max_hp and PP == max_pp** for both party members.
-5. Exit: `go_to` (7, 19), step down → 397.
-6. Return: 397 warp (768, 647) → 320 (1, 4) → 319 (760, 648) → `go_to` grass (748, 642).
-7. **Save in-game** (`save_game()`; X → SAVE → YES) and confirm `save_confirmed`.
-
-## 7. Budget
-
-| Item | To Lv 15 | To Lv 17 |
+| Band | EXP needed | Audino (approx) |
 |---|---:|---:|
-| KOs | ~52 (budget 56) | ~101 (budget 106) |
-| Fire-move PP spent (≈1.5/KO) | ~78 (≈3.2 full bars) | ~150 (≈6–7 bars) |
-| Heal trips (HP-driven, ~4–6 KOs/trip) | ~9–13 | ~17–25 |
-| Wild money | $0 (wild battles pay nothing) | $0 |
-| Saves | after each heal cycle | after each heal cycle |
+| L15 → L20 | 3,425 | ~7 |
+| L20 → L30 | 16,300 | ~25 |
+| L30 → L40 | 34,900 | ~35 (fewer on later routes) |
+| L40 → L50 | 60,700 | ~21 on Victory Road |
+| L15 → L50 | 115,325 | story battles cover a big chunk — farm only the shortfall |
 
-Heal trips are an estimate: the real trigger is HP < 50 % or Ember PP ≤ 5, whichever comes first.
-No Route 2 items are picked up during the farm (2 Potions + 1 Poké Ball are collected afterwards, §10).
+Hunt loop: stand next to grass, wait for a shaking patch (don't step in normal grass), step in → Audino battle →
+**Arm Thrust (Fighting 2×)** / Flame Charge; settle to overworld; repeat. Use Repel while walking between patches.
+Multipliers: **Lucky Egg** (Chargestone Cave, Juniper) ×1.5 EXP; **Exp. Share** (Castelia Battle Company 55F,
+optional) shares with a non-fighter.
+
+## 6. Pre-flight checklist — needs the reader (no game input until all ticked)
+
+- [ ] `w5ram.py state` on the isolated copy (port 3335): `screen.kind == "overworld"`, party, position, exits.
+- [ ] `attack` by move name ("Ember"): PP decrements, live HP drops, battle end returns to overworld.
+- [ ] **Trainer battle** on the isolated copy (e.g. Youngster): attack + text + reward + return to overworld
+  (trainer battles are still unverified in `w5ram`; the speed path fights trainers immediately).
+- [ ] `Run` via `choose` in a wild battle (success + failure path) — only needed for the optional farm.
+- [ ] Level-up move prompt: choose new move + replace slot (Flame Charge at 15, Arm Thrust on evolution).
+- [ ] Gate warp 320 → 397 via `go_to warp:<i>` (open v1 issue).
+- [ ] Heal NPC loop: `interact` nurse → YES → team HP/PP restored.
+- [ ] Bag item use (Fresh Water / Oran Berry in battle) — only if we want mid-battle heals at Cress; otherwise skip.
+- [ ] Live port 3333: fresh save backup to `evidence/`, then switch the driver live.
+
+## 7. Ordered runbook to Cress (speed)
+
+1. **Heal** at the Accumula Center (Tepig 11/33 → full, Ember 24/25 → 25/25). Save.
+2. **Route 2**: exit gate 320 → 319. Walk the road, avoid grass tiles when the path allows. Fight the three
+   on-path trainers: **Youngster Jimmy** (Patrat 7) → **Lass Mali** (Purrloin 7) → **Youngster Roland**
+   (Lillipup 7): Ember. $112 each.
+3. **Bianca** at the Striaton gate: Lillipup 6 + Snivy 7 → Tepig Ember (Snivy's Vine Whip hurts Tepig 2×; heal
+   first if Tepig < 60 %). $700.
+4. **Striaton City**: skip shopping and item sweeps. Grab the 2 Great Balls only if the talk is on the way.
+5. **Dreamyard**: Lass Eri (Purrloin 8 ×2) and Youngster Joey (Patrat 7 ×2 + Lillipup 7); talk to the girl →
+   **Pansage Lv 10** gift. (Open question: whether the two trainers must be beaten for the gift — fight them if
+   they block or if the girl won't give it; they are ~330 EXP + $240.)
+6. **Trainers' School**: Cheren — Oshawott 8 (Oran Berry) + Purrloin 8. Lead **Pansage** (Vine Whip → Oshawott),
+   **Tepig** Ember → Purrloin. $800 + 3 Oran Berries. Heal at the Center if Tepig < 60 %.
+7. **Striaton Gym**: fight the on-path waiters if they block — Maxwell (Lillipup 11, $440), Tia (Patrat 10 +
+   Purrloin 10, $400). Then **Cress**: Lillipup 12 (Bite, Work Up) + Panpour 14 (Water Gun, Work Up).
+   - Lead **Pansage** vs Panpour (Vine Whip 2×); Tepig Ember/Flame Charge vs Lillipup.
+   - If Tepig is low: Fresh Water (Clyde, 30 HP) / Oran Berries, or switch to Pansage on Lillipup.
+   - **Save before Cress.** Win **Trio Badge + TM83 Work Up**. Save + copy to `evidence/`.
+8. **Fennel** → HM01 Cut → Dreamyard tree → two Plasma grunts (Patrat 10, Purrloin 10) → Dream Mist →
+   **C-Gear**. These two battles take Tepig from L14 to L15 (Flame Charge) if it is not there yet.
+9. **Route 3 (Stage B)** with Audino only when a level gap blocks a boss: `docs/BEAT_PLAN.md`,
+   `docs/CATCH_KILL_PLAN.md`.
 
 ## 8. Stop / abort rules
 
-- Stop when Tepig reaches Lv 15 (or 17), or on user stop.
-- **Abort to manual check** (do not keep looping) if: a trainer battle starts; a non-Tepig party member faints;
-  zone is not 319; the screen kind stays unexpected after two checks; `go_to` returns NO_PATH / WARP_FAILED
-  twice; save fails or is not confirmed; Tepig HP reads 0.
-- No RAM writes, no save edits, no rewind, no cheats.
-- If Tepig faints in the wild: blackout returns to the last Center, money lost — recover manually, never restart.
+- Abort to manual check if: unexpected trainer battle during the optional farm; non-Tepig faint; zone mismatch;
+  screen kind unexpected after two checks; `go_to` NO_PATH / WARP_FAILED twice; save fail; Tepig HP 0.
+- No RAM writes, no save edits, no rewind, no cheats. Blackout = recover from last Center, never restart.
 
-## 9. Pre-flight checklist — needs the reader (no game input until all ticked)
+## 9. After Cress — order
 
-- [ ] `w5ram.py state` on the isolated copy (port 3335) returns `screen.kind == "overworld"`, party, position, exits.
-- [ ] `attack` by move name ("Ember") works; PP decrements; live HP drops; battle end returns to overworld.
-- [ ] `Run` via `choose` verified in a wild battle — success **and** failure path (not yet verified in `w5ram`).
-- [ ] Level-up move prompt: `choose` new move + replace slot verified (needed for Flame Charge at 15).
-- [ ] Gate warp 320 → 397 verified with `go_to warp:<i>` on the isolated copy (v1 open issue).
-- [ ] Heal NPC loop verified: `interact` nurse → YES → team HP/PP restored.
-- [ ] Live port 3333: fresh save backup to `evidence/`, then switch the driver live.
-- [ ] No need for Bag, captures, switching, or trainer battles in this loop (still unverified in `w5ram`).
-
-## 10. After the farm — order of play
-
-1. Heal + save at the Center; confirm Lv 15 (Flame Charge learned, Odor Sleuth replaced) / Lv 17 (Pignite).
-2. **Route 2 trainers** (east along the road): Youngster Jimmy (Patrat 7) → Lass Mali (Purrloin 7) →
-   Youngster Roland (Lillipup 7). Heal trip if HP < 50 %.
-3. **Route 2 pickups:** Potion ×2 (west grass, east hill), Poké Ball (east hill). Save.
-4. **Bianca** at the Striaton gate: Lillipup 6 + Snivy 7. Heal first if below 70 %; Vine Whip hurts Tepig 2×.
-5. **Striaton City:** X Speed, Dusk Ball, Great Ball ×2, Fresh Water (Clyde). No shopping unless Potions are needed.
-6. **Dreamyard:** Lass Eri (Purrloin 8 ×2), Youngster Joey (Patrat 7 ×2 + Lillipup 7); talk to the girl →
-   **Pansage Lv 10** gift. (Do this before the school so Pansage is ready for Cheren.)
-7. **Trainers' School:** Cheren (Oshawott 8 + Purrloin 8) — lead Pansage (Vine Whip) vs Oshawott, Tepig vs
-   Purrloin. Take the 3 Oran Berries afterwards.
-8. **Striaton Gym:** Waiter Maxwell (Lillipup 11), Waitress Tia (Patrat 10 + Purrloin 10). Then **Cress**:
-   Lillipup 12 + Panpour 14 — Pansage (Vine Whip) on Panpour, Tepig (Flame Charge) on Lillipup.
-   Win **Trio Badge + TM83 Work Up**.
-9. **Fennel** → HM01 Cut → Dreamyard (cut the tree; beat the two Plasma grunts: Patrat 10, Purrloin 10) →
-   Dream Mist → **C-Gear**. Save + copy to `evidence/`.
-10. **Stage B — Route 3** (see `docs/BEAT_PLAN.md` and `docs/CATCH_KILL_PLAN.md`).
-
-Catches, boss answers and money: `docs/CATCH_KILL_PLAN.md`.
+- Route 3 → Nacrene → Lenora → Pinwheel (skull chase, catch Petilil on the way) → Castelia → Burgh → Route 4
+  (catch Sandile) → Nimbasa (Sun Stone) → Elesa → Driftveil (catch Vanillite) → Clay → Chargestone (Lucky Egg,
+  optional Joltik) → Skyla → Twist Mountain → Brycen → Dragonspiral → Relic Castle → Nacrene → Route 8 →
+  Opelucid → Iris → Route 10 → Victory Road → League (team to L50–52, Rare Candies only from N's Castle here) →
+  E4 → N's Castle → Zekrom → N → Ghetsis → Hall of Fame.
+- Catch list + boss answers + money: `docs/CATCH_KILL_PLAN.md`. Route detail: `docs/BEAT_PLAN.md`.
