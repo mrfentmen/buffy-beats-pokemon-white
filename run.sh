@@ -1,6 +1,6 @@
 #!/bin/bash
-# Start the patched ai-plays-online (screen MCP) with a Pokémon White ROM.
-# Usage: ./run.sh /path/to/white.nds
+# Disabled Pokémon White launcher. Emulator startup is blocked during offline reader work.
+# Historical usage: ./run.sh /path/to/white.nds
 set -e
 DIR="$(cd "$(dirname "$0")" && pwd)"
 if [ -x "$DIR/tools/java/Contents/Home/bin/java" ]; then
@@ -24,6 +24,9 @@ if [ ! -f "$JAR" ]; then
   echo "Patched jar missing: $JAR. Run tools/build_app.sh first."
   exit 1
 fi
+# shortcut: remove this guard only with fresh explicit bounded live authorization and jar verification.
+echo "WHITE_LAUNCH_BLOCKED: autonomous emulator launch is disabled" >&2
+exit 1
 # Install the Pokemon White profile and walkthrough the app reads at startup.
 # games.json is only copied when absent so local overrides are never overwritten.
 DATA_DIR="${AI_PLAYS_ONLINE_DATA_DIR:-$HOME/.ai-plays-online}"

@@ -1,0 +1,458 @@
+{
+  "manifest_version": 1,
+  "scope": "Offline evidence index for later integration; not authorization, live proof, or a readiness claim.",
+  "live_proof_definition": "Current gate-specific live proof. Historical artifacts, historical reports, offline tests, and mocked contracts do not set this flag.",
+  "production_input": {
+    "status": "disabled",
+    "enabled": false,
+    "fail_closed": true,
+    "source_paths": [
+      "docs/white-ram-adapter.md",
+      "PLAN.md"
+    ]
+  },
+  "readiness_claims": [],
+  "evidence_class_policy": {
+    "captured_artifact": "Direct captured bytes with a limited artifact scope; not current gate proof.",
+    "public_report": "Public report context only; not an independent capture or current gate proof.",
+    "offline_test": "Named offline test evidence only; not live proof.",
+    "mocked_contract": "Mocked or fail-closed contract only; never live proof."
+  },
+  "required_gates": {
+    "live_atomicity": {
+      "status": "unverified",
+      "live_proof": false,
+      "fail_closed": true,
+      "production_input": "disabled",
+      "required_evidence": "Fresh, separately authorized, same-attempt atomic snapshots with chain identity, generation binding, and teardown attestation; no torn or cached views.",
+      "source_paths": [
+        "docs/white-ram-adapter.md",
+        "PLAN.md"
+      ]
+    },
+    "production_fight": {
+      "status": "unverified",
+      "live_proof": false,
+      "fail_closed": true,
+      "production_input": "disabled",
+      "required_evidence": "Fresh explicit bounded authorization and production Fight input evidence with validated battle identity, generations, outcome chain, and teardown; mocked input counts are insufficient.",
+      "source_paths": [
+        "docs/white-ram-adapter.md",
+        "PLAN.md"
+      ]
+    },
+    "live_round_trip": {
+      "status": "unverified",
+      "live_proof": false,
+      "fail_closed": true,
+      "production_input": "disabled",
+      "required_evidence": "Fresh authorized live travel in both directions with zone, position, connect identity, and arrival evidence for every crossing and the return to the original zone.",
+      "source_paths": [
+        "docs/white-ram-adapter.md",
+        "tools/test_g5graph.py",
+        "tools/test_w5nav.py"
+      ]
+    },
+    "nurse_acceptance": {
+      "status": "unverified",
+      "live_proof": false,
+      "fail_closed": true,
+      "production_input": "disabled",
+      "required_evidence": "Current accepted nurse profile and context, proven healing semantics, validated arrival and counter context, and fresh authorized YES plus HP/PP restoration evidence; a historical interaction or mocked guard is insufficient.",
+      "source_paths": [
+        "docs/white-ram-adapter.md",
+        "tools/test_g5scripts.py",
+        "tools/test_g5centers.py"
+      ]
+    }
+  },
+  "vectors": {
+    "atomic_snapshots": {
+      "gate_ids": [
+        "live_atomicity"
+      ],
+      "captured_evidence": [
+        {
+          "id": "historical-route2-ram-dump",
+          "evidence_class": "captured_artifact",
+          "source_path": "evidence/white-route2-level11-ram.bin",
+          "related_source_paths": [
+            "evidence/white-route2-level11-ram.json"
+          ],
+          "locator": "Companion JSON sha256 and byte count",
+          "sha256": "7d4738c3b56cb2bd8f1b414d5a70960c9157901366f423b8169750756fa13b62",
+          "bytes": 4194304,
+          "scope": "Real historical single Route 2 RAM dump. It is not a same-attempt atomic snapshot pair and does not prove live atomicity.",
+          "live_proof": false,
+          "mocked": false
+        }
+      ],
+      "reported_evidence": [
+        {
+          "id": "atomic-requirements-public-report",
+          "evidence_class": "public_report",
+          "source_path": "docs/white-ram-adapter.md",
+          "locator": "Rejected battle/capture designs",
+          "scope": "The report requires fresh same-attempt atomic snapshots and leaves temporal ordering, cached-view tearing, and live outcome vectors unverified.",
+          "live_proof": false,
+          "mocked": false
+        }
+      ],
+      "offline_evidence": [],
+      "mocked_contracts": [
+        {
+          "id": "mocked-atomic-classifier-binding",
+          "evidence_class": "mocked_contract",
+          "source_path": "tools/test_w5iteration.py",
+          "locator": "test name",
+          "test_name": "test_full_mocked_iteration_and_atomic_classifier_binding",
+          "scope": "Mocked classifier binding and iteration contract only; not captured atomic evidence.",
+          "live_proof": false,
+          "mocked": true
+        },
+        {
+          "id": "mocked-torn-sample-rejection",
+          "evidence_class": "mocked_contract",
+          "source_path": "tools/test_w5iteration.py",
+          "locator": "test name",
+          "test_name": "test_torn_unpaused_and_incomplete_samples_block",
+          "scope": "Mocked fail-closed rejection contract only; not a live tearing vector.",
+          "live_proof": false,
+          "mocked": true
+        },
+        {
+          "id": "mocked-chain-identity-rejection",
+          "evidence_class": "mocked_contract",
+          "source_path": "tools/test_w5iteration.py",
+          "locator": "test name",
+          "test_name": "test_changed_chain_and_classifier_identity_mismatch_block",
+          "scope": "Mocked chain-identity rejection contract only; not live chain evidence.",
+          "live_proof": false,
+          "mocked": true
+        }
+      ]
+    },
+    "battle_generations_teardown": {
+      "gate_ids": [
+        "live_atomicity",
+        "production_fight"
+      ],
+      "captured_evidence": [],
+      "reported_evidence": [
+        {
+          "id": "battle-chain-public-report",
+          "evidence_class": "public_report",
+          "source_path": "docs/white-ram-adapter.md",
+          "locator": "Rejected battle/capture designs",
+          "scope": "The public report requires an independent outcome chain and atomic teardown binding; the rejected integration is not evidence of a live generation or teardown.",
+          "live_proof": false,
+          "mocked": false
+        }
+      ],
+      "offline_evidence": [],
+      "mocked_contracts": [
+        {
+          "id": "mocked-generation-change-guard",
+          "evidence_class": "mocked_contract",
+          "source_path": "tools/test_w5iteration.py",
+          "locator": "test name",
+          "test_name": "test_generation_change_before_teardown_blocks_after_fight",
+          "scope": "Mocked generation-change guard only; not a captured battle generation.",
+          "live_proof": false,
+          "mocked": true
+        },
+        {
+          "id": "mocked-teardown-attestation-guard",
+          "evidence_class": "mocked_contract",
+          "source_path": "tools/test_w5iteration.py",
+          "locator": "test name",
+          "test_name": "test_teardown_attestation_is_mandatory_and_bound_to_final_chain",
+          "scope": "Mocked teardown attestation contract only; not live teardown proof.",
+          "live_proof": false,
+          "mocked": true
+        },
+        {
+          "id": "mocked-double-generation-guard",
+          "evidence_class": "mocked_contract",
+          "source_path": "tools/test_w5iteration.py",
+          "locator": "test name",
+          "test_name": "test_generation_cannot_change_twice_around_teardown",
+          "scope": "Mocked double-generation rejection contract only; not a live battle vector.",
+          "live_proof": false,
+          "mocked": true
+        },
+        {
+          "id": "mocked-pending-final-guard",
+          "evidence_class": "mocked_contract",
+          "source_path": "tools/test_w5iteration.py",
+          "locator": "test name",
+          "test_name": "test_ambiguous_pending_and_final_on_decision_block_before_fight",
+          "scope": "Mocked pending/final ambiguity guard only; not production Fight evidence.",
+          "live_proof": false,
+          "mocked": true
+        }
+      ]
+    },
+    "bidirectional_routing": {
+      "gate_ids": [
+        "live_round_trip"
+      ],
+      "captured_evidence": [],
+      "reported_evidence": [
+        {
+          "id": "historical-one-way-zone-report",
+          "evidence_class": "public_report",
+          "source_path": "docs/white-ram-adapter.md",
+          "locator": "Verified and not verified",
+          "scope": "Previous separately authorized controlled 397 to 398 movement is report context only; it is not a bidirectional live round trip.",
+          "live_proof": false,
+          "mocked": false
+        }
+      ],
+      "offline_evidence": [
+        {
+          "id": "offline-319-320-round-trip-geometry",
+          "evidence_class": "offline_test",
+          "source_path": "tools/test_g5graph.py",
+          "locator": "test name",
+          "test_name": "test_zone_319_320_round_trip_golden",
+          "scope": "Offline ROM connect and arrival arithmetic only; not a live round trip.",
+          "live_proof": false,
+          "mocked": false
+        },
+        {
+          "id": "offline-bidirectional-rom-approaches",
+          "evidence_class": "offline_test",
+          "source_path": "tools/test_w5nav.py",
+          "locator": "test name",
+          "test_name": "test_bidirectional_raw_rom_approaches_and_arrivals",
+          "scope": "Offline ROM approach and arrival geometry only; not live triggering or a live return.",
+          "live_proof": false,
+          "mocked": false
+        },
+        {
+          "id": "offline-398-reverse-vector",
+          "evidence_class": "offline_test",
+          "source_path": "tools/test_w5nav.py",
+          "locator": "test name",
+          "test_name": "test_zone_398_reverse_vector_matches_golden",
+          "scope": "Offline reverse arrival vector only; not live round-trip proof.",
+          "live_proof": false,
+          "mocked": false
+        }
+      ],
+      "mocked_contracts": [
+        {
+          "id": "mocked-route-zone-guard",
+          "evidence_class": "mocked_contract",
+          "source_path": "tools/test_w5iteration.py",
+          "locator": "test name",
+          "test_name": "test_unverified_or_wrong_zone_route_blocks_before_input",
+          "scope": "Mocked route verification guard only; not a captured route.",
+          "live_proof": false,
+          "mocked": true
+        },
+        {
+          "id": "mocked-missing-route-guard",
+          "evidence_class": "mocked_contract",
+          "source_path": "tools/test_w5iteration.py",
+          "locator": "test name",
+          "test_name": "test_each_missing_route_blocks_before_input",
+          "scope": "Mocked missing-route fail-closed contract only.",
+          "live_proof": false,
+          "mocked": true
+        },
+        {
+          "id": "mocked-route-adapter-contract",
+          "evidence_class": "mocked_contract",
+          "source_path": "tools/test_w5loop_adapter.py",
+          "locator": "test name",
+          "test_name": "test_verified_route_returns_public_goal_target_without_input",
+          "scope": "The word verified in this public test name denotes a mocked adapter contract, not live proof.",
+          "live_proof": false,
+          "mocked": true
+        }
+      ]
+    },
+    "fight_input": {
+      "gate_ids": [
+        "production_fight"
+      ],
+      "captured_evidence": [],
+      "reported_evidence": [
+        {
+          "id": "fight-current-public-status",
+          "evidence_class": "public_report",
+          "source_path": "docs/white-ram-adapter.md",
+          "locator": "Automation guards; Verified and not verified",
+          "scope": "Current public status disables production Fight input and explicitly lists Fight/Run as not verified.",
+          "live_proof": false,
+          "mocked": false
+        }
+      ],
+      "offline_evidence": [],
+      "mocked_contracts": [
+        {
+          "id": "mocked-fight-disabled-guard",
+          "evidence_class": "mocked_contract",
+          "source_path": "tools/test_w5battle.py",
+          "locator": "test name",
+          "test_name": "test_choose_fight_is_disabled_before_read_or_touch",
+          "scope": "Mocked disabled-input guard only; not production Fight evidence.",
+          "live_proof": false,
+          "mocked": true
+        },
+        {
+          "id": "mocked-fight-screen-guard",
+          "evidence_class": "mocked_contract",
+          "source_path": "tools/test_w5battle.py",
+          "locator": "test name",
+          "test_name": "test_fight_is_disabled_before_changed_screen_reads",
+          "scope": "Mocked screen-read guard only; not a production Fight vector.",
+          "live_proof": false,
+          "mocked": true
+        },
+        {
+          "id": "mocked-fight-readiness-guard",
+          "evidence_class": "mocked_contract",
+          "source_path": "tools/test_w5iteration.py",
+          "locator": "test name",
+          "test_name": "test_fight_readiness_rejects_missing_wrong_type_and_locked_fields",
+          "scope": "Mocked readiness rejection contract only; production Fight remains unverified.",
+          "live_proof": false,
+          "mocked": true
+        },
+        {
+          "id": "mocked-fight-input-count",
+          "evidence_class": "mocked_contract",
+          "source_path": "tools/test_w5iteration.py",
+          "locator": "test name",
+          "test_name": "test_zero_and_one_shared_cap_have_exact_battle_input_counts",
+          "scope": "Mocked input-count contract only; exact mock counts are not live Fight proof.",
+          "live_proof": false,
+          "mocked": true
+        },
+        {
+          "id": "mocked-attack-run-disabled",
+          "evidence_class": "mocked_contract",
+          "source_path": "tools/test_w5ram.py",
+          "locator": "test name",
+          "test_name": "test_attack_and_run_block_before_ram_or_input",
+          "scope": "Mocked disabled attack/run contract only; not live battle evidence.",
+          "live_proof": false,
+          "mocked": true
+        }
+      ]
+    },
+    "nurse_context": {
+      "gate_ids": [
+        "nurse_acceptance"
+      ],
+      "captured_evidence": [],
+      "reported_evidence": [
+        {
+          "id": "historical-nurse-interaction-report",
+          "evidence_class": "public_report",
+          "source_path": "docs/white-ram-adapter.md",
+          "locator": "Verified and not verified",
+          "scope": "A previous bounded zone-398 nurse interaction with decoded YES and HP/PP restoration is historical report context, not current nurse-profile or automation acceptance.",
+          "live_proof": false,
+          "mocked": false
+        },
+        {
+          "id": "nurse-offline-public-limit",
+          "evidence_class": "public_report",
+          "source_path": "docs/white-ram-adapter.md",
+          "locator": "Nurse evidence (offline, still blocked)",
+          "scope": "Conditional healing remains unproven and no nurse profile or healing automation is enabled; nurse acceptance remains unverified.",
+          "live_proof": false,
+          "mocked": false
+        }
+      ],
+      "offline_evidence": [
+        {
+          "id": "offline-nurse-heal-chain",
+          "evidence_class": "offline_test",
+          "source_path": "tools/test_g5scripts.py",
+          "locator": "test name",
+          "test_name": "test_white_addresses_hashes_and_heal_chain_golden",
+          "scope": "Offline ROM script evidence only; it does not prove unconditional healing or nurse acceptance.",
+          "live_proof": false,
+          "mocked": false
+        },
+        {
+          "id": "offline-nurse-profile-gate",
+          "evidence_class": "offline_test",
+          "source_path": "tools/test_g5centers.py",
+          "locator": "test name",
+          "test_name": "test_healing_ids_are_explicit_and_2100_has_no_default_meaning",
+          "scope": "Offline explicit-healing-ID contract only; event 2100 has no default healing meaning.",
+          "live_proof": false,
+          "mocked": false
+        },
+        {
+          "id": "offline-nurse-arrival-geometry",
+          "evidence_class": "offline_test",
+          "source_path": "tools/test_g5graph.py",
+          "locator": "test name",
+          "test_name": "test_rom_one_by_one_recenter_golden",
+          "scope": "Offline arrival geometry only; not nurse context acceptance or healing proof.",
+          "live_proof": false,
+          "mocked": false
+        }
+      ],
+      "mocked_contracts": [
+        {
+          "id": "mocked-nurse-context-guard",
+          "evidence_class": "mocked_contract",
+          "source_path": "tools/test_w5iteration.py",
+          "locator": "test name",
+          "test_name": "test_nurse_context_is_checked_before_and_after_the_counter_step",
+          "scope": "Mocked nurse-context guard only; not live nurse acceptance.",
+          "live_proof": false,
+          "mocked": true
+        },
+        {
+          "id": "mocked-nurse-profile-guard",
+          "evidence_class": "mocked_contract",
+          "source_path": "tools/test_w5iteration.py",
+          "locator": "test name",
+          "test_name": "test_every_fixed_nurse_profile_mismatch_stops_before_interact",
+          "scope": "Mocked profile-mismatch guard only; not an accepted nurse profile.",
+          "live_proof": false,
+          "mocked": true
+        },
+        {
+          "id": "mocked-nurse-script-guard",
+          "evidence_class": "mocked_contract",
+          "source_path": "tools/test_w5iteration.py",
+          "locator": "test name",
+          "test_name": "test_wrong_nurse_script_and_shop_stop_after_one_interact",
+          "scope": "Mocked script/shop rejection contract only; not a live nurse interaction.",
+          "live_proof": false,
+          "mocked": true
+        },
+        {
+          "id": "mocked-nurse-yes-guard",
+          "evidence_class": "mocked_contract",
+          "source_path": "tools/test_w5iteration.py",
+          "locator": "test name",
+          "test_name": "test_nurse_yes_uses_the_same_strict_readiness_guard",
+          "scope": "Mocked YES readiness guard only; not nurse acceptance evidence.",
+          "live_proof": false,
+          "mocked": true
+        },
+        {
+          "id": "mocked-nurse-adapter-guard",
+          "evidence_class": "mocked_contract",
+          "source_path": "tools/test_w5loop_adapter.py",
+          "locator": "test name",
+          "test_name": "test_nurse_interact_rejects_any_other_profile_before_reads_or_input",
+          "scope": "Mocked adapter rejection contract only; not production nurse input or acceptance.",
+          "live_proof": false,
+          "mocked": true
+        }
+      ]
+    }
+  }
+}

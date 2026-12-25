@@ -1,25 +1,30 @@
 # Pokémon White — AI Challenge Plan
 
-Goal: beat Pokémon White (USA, Europe) (NDSi Enhanced) from a new game. Enter the Hall of Fame.
-Keep proof so the run can be published.
+> **Historical plan only; autonomous play is disabled.** Read `docs/white-ram-adapter.md` and
+> `CONTINUE_PROMPT.md` before work. This file does not authorize emulator startup, live RAM, OCR,
+> port `3333`, legacy scripts, or controller input.
+
+Long-term goal: beat Pokémon White (USA, Europe) (NDSi Enhanced) and enter the Hall of Fame using
+honest, separately authorized evidence. Current work is limited to offline reader construction and tests.
 
 Detailed docs:
 - `docs/GAME_INFO.md` — game facts, controls, mechanics, items, TMs, missables, level curve, sources.
 - `docs/BEAT_PLAN.md` — team plan, stage-by-stage route, boss counters, story gate checklist.
 
-## Tools
+## Tools and current restrictions
 
-- Java 21 (Homebrew `openjdk@21`).
-- Harness: ai-plays-online (`main` branch) with `patches/screen-mcp.patch`: adds a screen-only MCP server
-  for games without a typed RAM reader (Pokémon White). Server: `http://127.0.0.1:3333/mcp`.
-- Tools: `get_state` (both screens as PNG + actions), `act` (press / hold / wait / touch), `screenshot`.
-- Data folder used by the app: `~/.ai-plays-online/` (cores, saves, runs).
+- Current instructions and guards: `CONTINUE_PROMPT.md` and `docs/white-ram-adapter.md`.
+- Offline work uses the typed RAM/ROM readers and mocked tests. `test_00_offline` blocks test network access.
+- The old ai-plays-online screen MCP endpoint was `http://127.0.0.1:3333/mcp`. It is historical context,
+  not a command to start or contact that port. Port `3333` remains untouched.
+- Raw `mcp_client`, Kotlin UI players, and dev probes are not authorization. Any future isolated port-3335
+  input requires fresh explicit bounded authorization and serialization. Do not run `tools/build_app.sh`.
 
-## Rules I follow (for honest proof)
+## Rules for honest proof
 
-- No cheats. No RAM edits. No save edits. Only buttons/touch and the MCP tools.
-- No save-state rewinds to win a battle. In-game saves only.
-- Everything is logged: app logs, notes, screenshots, save backups.
+- No cheats, RAM edits, save edits, save-state rewinds, OCR, Vision, or screenshot-dependent decisions.
+- Offline increments emit no controller input and send no external messages.
+- Record exact test results and evidence gates. Mocked tests and historical saves are not autonomous-play proof.
 
 ## Win condition
 
@@ -39,13 +44,12 @@ rematch). Alder is an optional stretch goal, not part of the mission target.
 - Beat Bianca (Snivy) and Cheren (Oshawott). Tepig grew to Lv 6.
 - Saved in-game in the bedroom, Nuvema Town. Left the house, got the Xtransceiver from Mom.
 
-### Phase 3 — Play loop
-- Each turn: `get_state` -> decide -> `act` -> check screens/reports.
-- Read both screens. OCR helps, but trust the PNGs when OCR is empty.
-- Use one `press_a` per `act` call for dialogue; use `hold_*` chains for walking.
-- Save in-game often (X menu -> SAVE -> YES, then `wait_long` until `Saving...` is gone). Copy
-  `~/.ai-plays-online/saves/white.dsv` to `evidence/` after each badge.
-- Keep `notes/NOTES.md` and `CHANGELOG.md` current.
+### Phase 3 — Play loop (historical; currently disabled)
+- The old `get_state` -> decide -> `act` loop, OCR, button chains, and autonomous walking must not be used.
+- Current battle, farm, capture, and legacy controller/OCR entry points return disabled blockers.
+- Resume only through a new evidence-gated design with chain identity, atomic snapshots, independent review,
+  and fresh explicit bounded live authorization. See `docs/white-ram-adapter.md`.
+- Keep `notes/NOTES.md` and `CHANGELOG.md` limited to verified facts and current offline test evidence.
 
 ### Phase 4 — Unova (8 badges) — see `docs/BEAT_PLAN.md` stages A–H
 Order: Cress (Striaton, Trio Badge) -> Lenora (Nacrene, Basic Badge) -> Burgh (Castelia, Insect Badge) ->

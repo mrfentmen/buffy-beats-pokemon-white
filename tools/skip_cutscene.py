@@ -18,9 +18,15 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import mcp_client  # noqa: E402
 
 MAX_CHAIN = 8
+LEGACY_AUTOMATION_DISABLED = "LEGACY_AUTOMATION_DISABLED"
+
+
+def _legacy_disabled():
+    raise RuntimeError(LEGACY_AUTOMATION_DISABLED)
 
 
 def press_batch(count):
+    _legacy_disabled()
     args = {"action": "press_a"}
     if count > 1:
         args["then"] = ["press_a"] * (count - 1)
@@ -42,6 +48,7 @@ def press_batch(count):
 
 
 def main(argv):
+    raise SystemExit(LEGACY_AUTOMATION_DISABLED)
     parser = argparse.ArgumentParser(description="Skip a cutscene by pressing A through the screen MCP server.")
     parser.add_argument("presses", nargs="?", type=int, default=40, help="total A presses (default: 40)")
     parser.add_argument("--batch", type=int, default=MAX_CHAIN, help="presses per act call, 1-8 (default: 8)")

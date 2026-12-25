@@ -1,0 +1,92 @@
+{
+  "sha256": "7d4738c3b56cb2bd8f1b414d5a70960c9157901366f423b8169750756fa13b62",
+  "bytes": 4194304,
+  "position": {
+    "zone": 319,
+    "zone_name": "Route 2",
+    "parent_zone": 319,
+    "x": 748,
+    "y": 642,
+    "height": 0,
+    "facing": "left",
+    "dir_disp": 2,
+    "pos_fx": [
+      49053696,
+      0,
+      42106880
+    ]
+  },
+  "money": 4612,
+  "team": [
+    {
+      "species": "Tepig",
+      "level": 11,
+      "hp": 35,
+      "max_hp": 35,
+      "moves": [
+        {
+          "id": 33,
+          "name": "Tackle",
+          "pp": 33,
+          "max_pp": 35
+        },
+        {
+          "id": 39,
+          "name": "Tail Whip",
+          "pp": 30,
+          "max_pp": 30
+        },
+        {
+          "id": 52,
+          "name": "Ember",
+          "pp": 23,
+          "max_pp": 25
+        },
+        {
+          "id": 316,
+          "name": "Odor Sleuth",
+          "pp": 40,
+          "max_pp": 40
+        }
+      ]
+    },
+    {
+      "species": "Lillipup",
+      "level": 3,
+      "hp": 15,
+      "max_hp": 15,
+      "moves": [
+        {
+          "id": 43,
+          "name": "Leer",
+          "pp": 30,
+          "max_pp": 30
+        },
+        {
+          "id": 33,
+          "name": "Tackle",
+          "pp": 35,
+          "max_pp": 35
+        }
+      ]
+    }
+  ],
+  "bag": {
+    "items": [],
+    "key_items": [
+      {
+        "id": 442,
+        "name": "Town Map",
+        "count": 1
+      },
+      {
+        "id": 621,
+        "name": "Xtransceiver",
+        "count": 1
+      }
+    ],
+    "tmhm": [],
+    "medicine": [],
+    "berries": []
+  }
+}

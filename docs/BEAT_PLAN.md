@@ -1,29 +1,28 @@
 # How to Beat Pokémon White — Run Plan
 
-> **Speed mode (2026-12-19):** the goal is to be first — skip optional trainers, optional areas and item sweeps;
-> fight only required battles and on-path gates. The boss tables and routes below remain the reference.
+> **Historical route reference only.** Autonomous play is currently disabled. Read
+> `docs/white-ram-adapter.md` and the verification ledger before any work. Nothing below authorizes
+> emulator startup, port `3333`, OCR, legacy scripts, or controller input.
+>
+> **Speed mode (2026-12-19):** the historical goal was to skip optional trainers, areas and item sweeps.
 > Farm/level budget: `docs/FARM_PLAN.md`; catch/kill roster: `docs/CATCH_KILL_PLAN.md`.
 
 Target: **first Hall of Fame entry** (Elite Four -> N's Castle -> catch Zekrom -> beat N -> beat Ghetsis ->
 credits). Alder is post-game only and is an optional stretch goal. See `docs/GAME_INFO.md` for facts and
 sources.
 
-## 0. Rules and play protocol
+## 0. Current rules and evidence protocol
 
-- New game, no cheats, no RAM edits, no save edits, no save-state rewinds. In-game saves only.
-- Play through the MCP tools only. Since 2026-12-19 the typed Gen 5 RAM driver (`tools/agent/w5ram.py`) is the
-  primary reader (position, party/battle HP-PP, dialogue/menu text); screenshots are a fallback only. OCR is
-  retired from the play loop.
-- Dialogue: send **one `press_a` per `act` call** (or a short chain with `wait` between presses) and check the
-  screen. Fast chains of `press_a` can be dropped. Walking uses `hold_*` actions and works in chains.
-- Menus: open with **X**. Battle: touch FIGHT (128,80), then move slot 1 (64,60) or slot 2 (192,60).
-- When the game asks **"Launch C-Gear communications?"**, answer **No**.
-- Save in-game often: X -> SAVE -> YES, then wait with `wait_long` ×8 until `Saving...` is gone (bottom screen
-  back to C-Gear/overworld). Copy `~/.ai-plays-online/saves/white.dsv` to `evidence/` after each badge and
-  before the League.
-- Keep `notes/NOTES.md` and `CHANGELOG.md` current. Update the status after each session.
-- If a battle looks bad, use healing items and switch; do not reset. A blackout returns you to the last
-  Pokémon Center with your party healed (losing money, not the run).
+- This document is route reference, not play authorization. Current guards and verified limits are in
+  `docs/white-ram-adapter.md`; current gate evidence is in the scratchpad verification ledger.
+- Offline build work uses typed RAM/ROM decoders and mocked tests only. No emulator startup, live RAM,
+  controller input, OCR, Vision, screenshots, external messages, or ports `3333`/`3334`/`3335`.
+- Autonomous battle, farm, capture, and legacy OCR/controller entry points are disabled. Do not follow the
+  historical button/touch sequences below or restore quarantined prototypes.
+- Any future live input requires fresh explicit bounded authorization, serialization on isolated port `3335`,
+  and evidence for the relevant core-loop gate. Port `3333` remains untouched; do not run `tools/build_app.sh`.
+- No cheats, RAM edits, save edits, or save-state rewinds. In-game saves alone are not proof of autonomous
+  completion. Record exact offline test results and remaining gates instead of claiming play progress.
 
 ## 1. Current position (2026-12-16)
 

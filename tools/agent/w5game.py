@@ -25,6 +25,13 @@ import gen5ram  # noqa: E402,F401
 import g5nav  # noqa: E402,F401
 import g5rom  # noqa: E402,F401
 
+LEGACY_AUTOMATION_DISABLED = "LEGACY_AUTOMATION_DISABLED"
+
+
+def _legacy_disabled():
+    raise RuntimeError(LEGACY_AUTOMATION_DISABLED)
+
+
 with open(os.path.join(TOOLS, 'gen5data.json'), encoding='utf-8') as _f:
     DATA = json.load(_f)
 SPECIES = DATA['species']
@@ -129,6 +136,7 @@ def choose_move(ram, foe_types):
 
 def settle(max_steps=40, log=True):
     """Advance dialogue and yes/no prompts; stop at overworld or battle_command."""
+    _legacy_disabled()
     for _ in range(max_steps):
         s = w5bot.snapshot()
         k = s['kind']
@@ -150,6 +158,7 @@ def settle(max_steps=40, log=True):
 
 def auto_battle(max_turns=60, deadline=None, log=True):
     """Fight until the overworld returns (or the turn cap / deadline hits)."""
+    _legacy_disabled()
     deadline = deadline or (time.time() + 300)
     turns = 0
     while time.time() < deadline and turns < max_turns:
@@ -174,6 +183,7 @@ def auto_battle(max_turns=60, deadline=None, log=True):
 
 def _walkable_to(tx, ty, max_retry=12, verbose=False):
     """g5nav.travel with retries until (tx, ty) is reached (NPCs sometimes block paths)."""
+    _legacy_disabled()
     for _ in range(max_retry):
         r = g5nav.travel(tx, ty, max_steps=160, verbose=verbose)
         if (r['x'], r['y']) == (tx, ty):
@@ -202,6 +212,7 @@ def farm(waypoints, battles_target=20, deadline_s=900, log=True):
 
     waypoints: [(x, y), ...] tiles inside the grass patch; returns the battle count.
     """
+    _legacy_disabled()
     deadline = time.time() + deadline_s
     battles = 0
     while battles < battles_target and time.time() < deadline:
@@ -227,6 +238,7 @@ def heal_accumula(log=True):
 
     Call while in Accumula Town (zone 397). Returns True when the team reads full HP.
     """
+    _legacy_disabled()
     if g5nav.loc()['zone'] != 397:
         return False
     _walkable_to(796, 658)
@@ -267,6 +279,7 @@ def heal_accumula(log=True):
 
 def talk_to(x, y, log=True):
     """Stand on a free neighbour tile of NPC (x, y), face it and press A; returns the snapshot."""
+    _legacy_disabled()
     zone = g5nav.loc()['zone']
     for (ax, ay), face in (((x, y + 1), 'up'), ((x + 1, y), 'left'), ((x - 1, y), 'right'), ((x, y - 1), 'down')):
         if g5rom.blocked(zone, ax, ay):
@@ -285,6 +298,7 @@ def talk_to(x, y, log=True):
 
 
 if __name__ == '__main__':
+    raise SystemExit(LEGACY_AUTOMATION_DISABLED)
     cmd = sys.argv[1] if len(sys.argv) > 1 else 'state'
     if cmd == 'settle':
         print(w5bot.summary(settle()))

@@ -24,20 +24,31 @@ import gen5ram  # noqa: E402
 import g5rom  # noqa: E402
 import white  # noqa: E402
 
-READ = gen5ram.mcp_read_memory
 DIRS = {'up': (0, -1), 'down': (0, 1), 'left': (-1, 0), 'right': (1, 0)}
 STEP_DIR = {(0, -1): 'up', (0, 1): 'down', (-1, 0): 'left', (1, 0): 'right'}
 BLOCK_FILE = os.path.join(HERE, '.w5_blocked.txt')
+LEGACY_AUTOMATION_DISABLED = "LEGACY_AUTOMATION_DISABLED"
+
+
+def _legacy_disabled():
+    raise RuntimeError(LEGACY_AUTOMATION_DISABLED)
+
+
+def READ(address, size):
+    _legacy_disabled()
+    return gen5ram.mcp_read_memory(address, size)
 
 
 class _Shim:
     """gen5ram.message() wants obj.bytes(address, size)."""
     def bytes(self, address, size):
+        _legacy_disabled()
         return READ(address, size)
 
 
 def pos():
     """(zone, x, y) — one 16-byte read."""
+    _legacy_disabled()
     raw = READ(gen5ram.MAP_POS, 16)
     return (
         struct.unpack_from('<H', raw, 0)[0],
@@ -48,10 +59,12 @@ def pos():
 
 def msg():
     """Dialogue pages from the message buffer (text stays after a box closes)."""
+    _legacy_disabled()
     return gen5ram.message(_Shim())
 
 
 def party():
+    _legacy_disabled()
     count = struct.unpack('<I', READ(gen5ram.PARTY_COUNT, 4))[0]
     if not (0 < count <= gen5ram.PARTY_CAP):
         return []
@@ -65,6 +78,7 @@ def party():
 
 
 def state():
+    _legacy_disabled()
     z, x, y = pos()
     return {
         'zone': z, 'x': x, 'y': y,
@@ -76,11 +90,13 @@ def state():
 
 
 def press(button, hold=2, settle=8):
+    _legacy_disabled()
     return white.act({'type': 'press', 'button': button, 'hold': hold, 'settle': settle})
 
 
 def step(direction, settle=8):
     """Move 1 tile: (moved, (zone, x, y)). A blocked tile still turns us to face it."""
+    _legacy_disabled()
     start = pos()
     for _ in range(3):
         press(direction, settle=settle)
@@ -105,6 +121,7 @@ _load_blocks()
 
 
 def _learn(zone, x, y):
+    _legacy_disabled()
     if (zone, x, y) not in _blocked:
         _blocked.add((zone, x, y))
         with open(BLOCK_FILE, 'a') as f:
@@ -143,6 +160,7 @@ def _bfs(zone, start, goal):
 
 def goto(tx, ty, max_steps=150, budget=40.0, log=False):
     """Walk to (tx, ty) -> (reached, (zone, x, y)). Stops on zone change."""
+    _legacy_disabled()
     deadline = time.time() + budget
     z, x, y = pos()
     for _ in range(max_steps):
@@ -167,6 +185,7 @@ def goto(tx, ty, max_steps=150, budget=40.0, log=False):
 
 
 def main(argv=None):
+    raise SystemExit(LEGACY_AUTOMATION_DISABLED)
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest='cmd', required=True)
     sub.add_parser('pos')

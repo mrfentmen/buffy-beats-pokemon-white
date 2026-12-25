@@ -24,9 +24,15 @@ import w5bot  # noqa: E402
 import w5game  # noqa: E402
 
 FIGHT_TAP = (128, 78)  # bottom screen (256x192): the FIGHT! banner
+LEGACY_AUTOMATION_DISABLED = "LEGACY_AUTOMATION_DISABLED"
+
+
+def _legacy_disabled():
+    raise RuntimeError(LEGACY_AUTOMATION_DISABLED)
 
 
 def wait(frames):
+    _legacy_disabled()
     return w5bot.act({'type': 'wait', 'frames': frames}, 'wait')
 
 
@@ -42,6 +48,7 @@ def is_bag(s):
 
 def open_fight(max_try=3):
     """From the battle command menu open the FIGHT move list; snapshot or None."""
+    _legacy_disabled()
     for _ in range(max_try):
         s = w5bot.snapshot()
         if is_move_list(s):
@@ -79,6 +86,7 @@ def pick_move(idx, settle=30):
     confirm A.  Down from the bottom-left slot is the back arrow - never press it
     blind (that was the 'script just presses the back button' bug).
     """
+    _legacy_disabled()
     w5bot.press('left', 2, 14, 'anchor left')
     w5bot.press('left', 2, 14, 'anchor left')
     w5bot.press('up', 2, 14, 'anchor top')
@@ -94,6 +102,7 @@ def pick_move(idx, settle=30):
 
 def turn(log=True):
     """One battle turn from the command menu: FIGHT -> best move."""
+    _legacy_disabled()
     s = w5bot.snapshot()
     if s['kind'] != 'battle_command':
         if log:
@@ -116,6 +125,7 @@ def turn(log=True):
 
 
 if __name__ == '__main__':
+    raise SystemExit(LEGACY_AUTOMATION_DISABLED)
     cmd = sys.argv[1] if len(sys.argv) > 1 else 'turn'
     if cmd == 'fight':
         r = open_fight()

@@ -17,10 +17,16 @@ import gen5ram  # noqa: E402
 
 DIRS = {"up": (0, -1), "down": (0, 1), "left": (-1, 0), "right": (1, 0)}
 OPP = {"up": "down", "down": "up", "left": "right", "right": "left"}
+LEGACY_AUTOMATION_DISABLED = "LEGACY_AUTOMATION_DISABLED"
+
+
+def _legacy_disabled():
+    raise RuntimeError(LEGACY_AUTOMATION_DISABLED)
 
 
 def _xy():
     """Fast position read: one read_memory of the map-position block (zone, X, Y)."""
+    _legacy_disabled()
     raw = gen5ram.mcp_read_memory(gen5ram.MAP_POS, 16)
     return (
         struct.unpack_from("<H", raw, 0)[0],
@@ -30,12 +36,14 @@ def _xy():
 
 
 def loc():
+    _legacy_disabled()
     z, x, y = _xy()
     return {"zone": z, "zone_name": gen5ram.LOCATIONS.get(str(z)), "x": x, "y": y}
 
 
 def step(direction, max_press=3, why="walk"):
     """Move 1 tile in `direction`. Returns (moved, zone, x, y)."""
+    _legacy_disabled()
     z0, x0, y0 = _xy()
     for _ in range(max_press):
         white.act("press_" + direction, why=why)
@@ -47,6 +55,7 @@ def step(direction, max_press=3, why="walk"):
 
 def goto(tx, ty, max_steps=120, verbose=True, budget=30.0):
     """Step toward (tx, ty) one tile at a time. Stops on arrival, zone change, block or budget (s)."""
+    _legacy_disabled()
     z, x, y = _xy()
     steps = 0
     deadline = time.time() + budget
@@ -88,6 +97,7 @@ def goto(tx, ty, max_steps=120, verbose=True, budget=30.0):
 
 def travel(tx, ty, max_steps=300, verbose=True):
     """Walk to world tile (tx, ty) over the ROM collision grid (BFS path via g5rom)."""
+    _legacy_disabled()
     import g5rom
     z, x, y = _xy()
     p = g5rom.path(z, (x, y), (tx, ty))
@@ -114,11 +124,13 @@ def travel(tx, ty, max_steps=300, verbose=True):
 
 def probe(direction):
     """True if a step in direction moves (leaves the player there)."""
+    _legacy_disabled()
     ok, z, x, y = step(direction)
     return ok
 
 
 def main(argv=None):
+    raise SystemExit(LEGACY_AUTOMATION_DISABLED)
     p = argparse.ArgumentParser()
     sub = p.add_subparsers(dest="cmd", required=True)
     g = sub.add_parser("goto")

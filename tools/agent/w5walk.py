@@ -17,6 +17,11 @@ import g5nav  # noqa: E402
 import g5rom  # noqa: E402
 
 DIRS = {(0, -1): 'up', (0, 1): 'down', (-1, 0): 'left', (1, 0): 'right'}
+LEGACY_AUTOMATION_DISABLED = "LEGACY_AUTOMATION_DISABLED"
+
+
+def _legacy_disabled():
+    raise RuntimeError(LEGACY_AUTOMATION_DISABLED)
 
 
 def bfs(zone, start, goal, avoid_npc=True):
@@ -56,6 +61,7 @@ def bfs(zone, start, goal, avoid_npc=True):
 
 def walk(path, zone=None, log=True):
     """Step along a bfs path; stops early on zone change or a blocked step. -> (reached, loc)"""
+    _legacy_disabled()
     zone = g5nav.loc()['zone'] if zone is None else zone
     for i in range(1, len(path)):
         d = DIRS[(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1])]
@@ -69,6 +75,7 @@ def walk(path, zone=None, log=True):
 
 def goto(zone, tx, ty, log=True):
     """BFS + walk from the current tile to (tx, ty). -> (reached, loc)"""
+    _legacy_disabled()
     loc = g5nav.loc()
     p = bfs(zone, (loc['x'], loc['y']), (tx, ty))
     if p is None:

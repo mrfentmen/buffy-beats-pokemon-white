@@ -1,45 +1,22 @@
 # Continue Prompt
 
-Paste this into a new chat to continue the challenge:
+Paste this into a new chat to continue the **offline reader build**:
 
 ---
 
-Continue the Pokémon White AI challenge. Work in `/Users/test/Desktop/pokemon-white`.
+Continue one bounded Pokémon White reader build increment in `/Users/test/Desktop/pokemon-white`.
 
-1. Load the `caveman` and `ponytail` skills first (see `AGENTS.md` in the parent folder).
-2. Read `CHANGELOG.md` first. Then read `docs/FARM_PLAN.md`, `docs/CATCH_KILL_PLAN.md`, `docs/GAME_INFO.md`, `docs/BEAT_PLAN.md`, `walkthroughs.md`, and `notes/NOTES.md`. **Speed mode is active (2026-12-19):** required battles only, skip optional trainers/areas/items, no Route 2 grass farm by default (0 KOs; 12 safety, 22 cap), Audino only after badge 1 — `docs/FARM_PLAN.md` §0/§2. `docs/THOROUGH_RUN_PLAN.md` is reference only.
-   Pick up at "Next step" in `CHANGELOG.md`. Do not start over. The 2026-12-19 user override restarts the run
-   as a new game named **BUFFY** under the thorough-run rules (all trainers, no wild grinding, collect Rare
-   Candies and save them for the League, capture high-level/evolved Pokemon with Ultra/Master Balls, save
-   before and after every battle/capture, save money).
-3. If the app is not running, start it: `cd /Users/test/Desktop/pokemon-white && ./run.sh rom/white.nds`
-   (app data is in `~/.ai-plays-online/`; MCP server: `http://127.0.0.1:3333/mcp`,
-   tools: `get_state`, `act`, `screenshot`, `fast_forward`, `read_memory`). Fast-forward is on by default for the
-   screen harness; `fast_forward` can toggle it. If port 3333 is down, build the patched app with `tools/build_app.sh`.
-   - Gen 5 RAM state (no screenshot needed): `python3 tools/gen5ram.py state --pretty` — name, money, badges,
-     zone + parent zone + X/Y, party (PK5 decrypt: species, nickname, level, HP/status, moves + PP, stats, nature).
-4. Play only through the MCP tools. No cheats, no RAM edits, no save edits, no save-state rewinds.
-   `python3 tools/mcp_client.py call get_state '{}'` saves both screens to `tools/.mcp_images/`.
-   OCR: `tools/ocr.py` needs Pillow + pyobjc-framework-Vision. On this Mac system `python3` has no Vision;
-   run it with the local venv: `"/Users/test/Desktop/little-brother/neural networks/pokemon black neural network/venv/bin/python" tools/ocr.py tools/.mcp_images/get_state_top.png`
-   (or `python3 -m pip install pillow pyobjc-framework-Vision` once).
-   `act` takes `{"action":"press_a"}` or `{"action":{"type":"press","button":"x","hold":8}}` or
-   `{"action":{"type":"touch","x":128,"y":80}}`; optional `then` chain (max 8) and `reasoning`.
-   - Dialogue: send one `press_a` per `act` call and check the screen. Fast press chains can be dropped.
-   - Walking: `hold_up/down/left/right` chains work. After walking, check X/Y with `python3 tools/gen5ram.py state`.
-   - Menu: X. Battle: touch FIGHT (128,80), then move slot 1 (64,60) or slot 2 (192,60).
-   - C-Gear prompt "Launch C-Gear communications?": answer No.
-   - Save: X -> SAVE (touch 192,92) -> YES (touch 232,60), then `wait_long` x8 until `Saving...` is gone.
-   - Follow `docs/BEAT_PLAN.md` for the route, catches, team, and boss counters.
-   Update `notes/NOTES.md` as you play. **Save in-game before and after every trainer/gym/rival battle and every
-   capture; save before entering a new route/cave.** Copy the save to `evidence/` after each badge and before
-   the League. Follow the Rare Candy checklist in `docs/THOROUGH_RUN_PLAN.md`; do not use candies before the
-   League, do not farm wild Pokemon, clear every accessible trainer, keep the Master Ball for Zekrom, and
-   spend money only on needed healing/balls.
-5. When you stop for any reason (finished, paused, blocked), update `CHANGELOG.md`:
-   add a new entry at the TOP of the log, update "Current status", and write the next step.
-   Then tell me in one or two lines what changed and what is left.
+1. Load the `caveman` and `ponytail` skills first. Read `docs/white-ram-adapter.md`, the current todo list, and the latest scratchpad notes: `white-build-gate.md`, `white-build-increment-latest.md`, `white-run-verification.md`, `white-outcome-review.md`, and `white-capture-review.md`.
+2. Work offline only. Do not start the emulator or app; do not use live RAM, controller input, OCR, Vision, screenshots, cheats, RAM writes, save edits, save states, `tools/build_app.sh`, external messages, or ports `3333`/`3334`/`3335`. Any future port-3335 input requires fresh explicit bounded authorization and serialization.
+3. Autonomous battle, farm, capture, and legacy OCR/controller automation is disabled. Do not restore prototypes from `/tmp/white-captureinput-rejected` or `/tmp/white-outcome-integration-rejected`. Do not follow the historical play instructions in `PLAN.md` or `docs/BEAT_PLAN.md`; they are route reference only.
+4. Delegate independent offline work with distinct files. Integrate the results and run:
+   `PYTHONPATH=tools/agent:tools python3 -m unittest discover -s tools -p 'test_*.py'`
+   Every test module imports `test_00_offline` before game drivers. Do not bypass that guard or add live-endpoint settings.
+5. Record exact changes, test counts, and remaining evidence gates in the scratchpad. Do not mark the reader ready from todo count or mocked tests alone.
+6. Never create, cancel, or modify the separately scheduled Freebuff loop. Cancel the build loop only when every core-loop gate in `white-build-gate.md` has real evidence; leave Freebuff running.
 
-Trust `CHANGELOG.md` for progress, not memory or this prompt.
+Top-level `run.sh` returns `WHITE_LAUNCH_BLOCKED` and has no environment override. Raw `mcp_client`, typed movement/menu primitives, Kotlin UI players, direct Gradle/launcher/dev probes, and direct Java are not authorization. Do not use them during offline build work.
+
+Trust the current adapter documentation and verification ledger, not older play prompts or memory.
 
 ---

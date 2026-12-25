@@ -31,8 +31,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import gen5ram  # noqa: E402
 import mcp_client as mc  # noqa: E402
-import ocr  # noqa: E402
-from PIL import Image  # noqa: E402
+
+LEGACY_AUTOMATION_DISABLED = "LEGACY_AUTOMATION_DISABLED"
+
+
+def _legacy_disabled():
+    raise RuntimeError(LEGACY_AUTOMATION_DISABLED)
+
 
 # Short all-caps menu / choice lines (OCR sometimes reads FIGHT as FICHT).
 MENU_TOKEN = re.compile(
@@ -61,10 +66,13 @@ def _decode(raw):
 
 
 def read_pages():
+    _legacy_disabled()
     return _decode(gen5ram.mcp_read_memory(gen5ram.MESSAGE_TEXT, gen5ram.MESSAGE_SIZE))
 
 
 def _images(res):
+    _legacy_disabled()
+    from PIL import Image
     out = []
     for c in res.get("content", []):
         if c.get("type") == "image":
@@ -76,6 +84,7 @@ def _images(res):
 
 
 def screenshot():
+    _legacy_disabled()
     res = mc._with_session(
         lambda: mc._rpc("tools/call", {"name": "screenshot", "arguments": {}}, session=mc._load_session())
     )
@@ -86,6 +95,7 @@ def screenshot():
 
 def press_a(hold, settle):
     """One press_a act call -> (reply dict, [top image, bottom image])."""
+    _legacy_disabled()
     args = {
         "action": {"type": "press", "button": "a", "hold": hold, "settle": settle},
         "reasoning": "skip text",
@@ -106,6 +116,7 @@ def press_a(hold, settle):
 
 def wait(frames):
     """Do-nothing action: let the game run `frames` frames."""
+    _legacy_disabled()
     args = {"action": {"type": "wait", "frames": frames}, "reasoning": "skip text"}
     mc._with_session(
         lambda: mc._rpc("tools/call", {"name": "act", "arguments": args}, session=mc._load_session())
@@ -113,6 +124,8 @@ def wait(frames):
 
 
 def _ocr_pair(imgs):
+    _legacy_disabled()
+    import ocr
     top = ocr.read_text(imgs[0]) if len(imgs) > 0 else ""
     bot = ocr.read_text(imgs[1]) if len(imgs) > 1 else ""
     return top, bot
@@ -141,6 +154,7 @@ def classify(top_txt, bot_txt):
 
 
 def skip(max_presses=200, hold=2, settle=10, until=None, quiet=False):
+    _legacy_disabled()
     pat = re.compile(until, re.I | re.M) if until else None
     imgs = screenshot()
     top_txt, bot_txt = _ocr_pair(imgs)
@@ -187,6 +201,7 @@ def skip(max_presses=200, hold=2, settle=10, until=None, quiet=False):
 
 
 def main(argv=None):
+    raise SystemExit(LEGACY_AUTOMATION_DISABLED)
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--max", type=int, default=200, help="max A presses (default 200)")
     p.add_argument("--hold", type=int, default=2, help="frames to hold A (default 2)")

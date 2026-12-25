@@ -21,6 +21,13 @@ import white  # noqa: E402
 import gen5ram  # noqa: E402
 import g5skip  # noqa: E402
 
+LEGACY_AUTOMATION_DISABLED = "LEGACY_AUTOMATION_DISABLED"
+
+
+def _legacy_disabled():
+    raise RuntimeError(LEGACY_AUTOMATION_DISABLED)
+
+
 BATTLE_TOKEN = re.compile(r'^\s*(FIGHT|FICHT|F1GHT|BAG|POKéMON|POKEMON|POKÉMON|RUN)\s*!?\s*$')
 YESNO_TOKEN = re.compile(r'^\s*(?:[•*►>-]\s*)?(YES|NO)\s*$')
 
@@ -67,6 +74,7 @@ def yesno_selected(top, bottom=""):
 
 def snapshot(refresh=True):
     """Fresh screenshot OCR + RAM state -> dict(kind, selected, top, bottom, ram)."""
+    _legacy_disabled()
     if refresh:
         white.state()
     top, bottom = white.screen_text()
@@ -80,6 +88,7 @@ def snapshot(refresh=True):
 
 
 def act(action, why='play', then=None):
+    _legacy_disabled()
     try:
         return white.act(action, why=why, then=then)
     except Exception as e:  # noqa: BLE001
@@ -87,10 +96,13 @@ def act(action, why='play', then=None):
 
 
 def press(button, hold=2, settle=14, why='play', then=None):
+    _legacy_disabled()
     return act({'type': 'press', 'button': button, 'hold': hold, 'settle': settle}, why, then)
 
 
 def summary(s=None):
+    if s is None:
+        _legacy_disabled()
     s = s or snapshot()
     ram = s['ram']
     loc = ram['location']
@@ -113,4 +125,5 @@ def summary(s=None):
 
 
 if __name__ == '__main__':
+    raise SystemExit(LEGACY_AUTOMATION_DISABLED)
     print(summary())

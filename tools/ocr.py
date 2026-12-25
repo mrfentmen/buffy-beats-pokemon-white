@@ -9,14 +9,17 @@ import re
 import sys
 from pathlib import Path
 
-from PIL import Image
-
 MIN_CONFIDENCE = 0.25
 UPSCALE_BELOW = 512
 DEFAULT_IMAGES = [
     Path(__file__).resolve().parent / ".mcp_images" / "get_state_top.png",
     Path(__file__).resolve().parent / ".mcp_images" / "get_state_bottom.png",
 ]
+LEGACY_AUTOMATION_DISABLED = "LEGACY_AUTOMATION_DISABLED"
+
+
+def _legacy_disabled():
+    raise RuntimeError(LEGACY_AUTOMATION_DISABLED)
 
 
 def clean_text(value):
@@ -25,6 +28,7 @@ def clean_text(value):
 
 
 def cg_image(image):
+    _legacy_disabled()
     import Quartz
     from Foundation import NSData
 
@@ -37,6 +41,8 @@ def cg_image(image):
 
 
 def read_text(image, min_confidence=MIN_CONFIDENCE):
+    _legacy_disabled()
+    from PIL import Image
     import Vision
 
     source = image.convert("RGB")
@@ -66,6 +72,7 @@ def read_text(image, min_confidence=MIN_CONFIDENCE):
 
 
 if __name__ == "__main__":
+    raise SystemExit(LEGACY_AUTOMATION_DISABLED)
     paths = [Path(p) for p in sys.argv[1:]] or DEFAULT_IMAGES
     for path in paths:
         print(f"== {path}")

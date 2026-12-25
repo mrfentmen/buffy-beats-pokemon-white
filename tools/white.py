@@ -22,10 +22,16 @@ import mcp_client as mc  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 IMG_DIR = os.path.join(HERE, ".mcp_images")
-os.makedirs(IMG_DIR, exist_ok=True)
+
+LEGACY_AUTOMATION_DISABLED = "LEGACY_AUTOMATION_DISABLED"
+
+
+def _legacy_disabled():
+    raise RuntimeError(LEGACY_AUTOMATION_DISABLED)
 
 
 def _call(name, args):
+    _legacy_disabled()
     res = mc._with_session(
         lambda: mc._rpc("tools/call", {"name": name, "arguments": args}, session=mc._load_session())
     )
@@ -51,6 +57,7 @@ def _parse_action(raw):
 
 
 def state():
+    _legacy_disabled()
     text, _ = _call("get_state", {})
     try:
         return json.loads(text)
@@ -59,6 +66,7 @@ def state():
 
 
 def act(action, then=None, why="play", settle=None):
+    _legacy_disabled()
     if isinstance(action, dict) and settle is not None:
         action = dict(action, settle=settle)
     args = {"action": action, "reasoning": why}
@@ -72,11 +80,13 @@ def act(action, then=None, why="play", settle=None):
 
 
 def _img(screen):
+    _legacy_disabled()
     from PIL import Image
     return Image.open(os.path.join(IMG_DIR, f"current_{screen}.png"))
 
 
 def ocr_screen(screen):
+    _legacy_disabled()
     try:
         import ocr
         return ocr.read_text(_img(screen))
@@ -85,10 +95,12 @@ def ocr_screen(screen):
 
 
 def screen_text():
+    _legacy_disabled()
     return ocr_screen("top"), ocr_screen("bottom")
 
 
 def screens_hash():
+    _legacy_disabled()
     out = []
     for screen in ("top", "bottom"):
         out.append(hashlib.sha256(_img(screen).tobytes()).hexdigest())
@@ -104,12 +116,14 @@ STOP_DEFAULT = re.compile(
 
 
 def press_many(n, button="a", hold=6, settle=22, why="skip text"):
+    _legacy_disabled()
     one = {"type": "press", "button": button, "hold": hold, "settle": settle}
     return act(one, then=[one] * (n - 1), why=why)
 
 
 def skip(max_batches=40, batch=8, until=None, quiet=False):
     """Spam A (8 per MCP call) until OCR matches a decision prompt or text stops."""
+    _legacy_disabled()
     pat = re.compile(until, re.I | re.M) if until else STOP_DEFAULT
     no_text = 0
     for i in range(max_batches):
@@ -136,6 +150,7 @@ def skip(max_batches=40, batch=8, until=None, quiet=False):
 
 
 def main(argv=None):
+    raise SystemExit(LEGACY_AUTOMATION_DISABLED)
     p = argparse.ArgumentParser()
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("state")

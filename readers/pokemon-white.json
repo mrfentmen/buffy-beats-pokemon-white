@@ -1,0 +1,54 @@
+{
+  "id": "pokemon-white",
+  "provenance": "hand-written",
+  "observations": [
+    {
+      "name": "game_frame_count",
+      "address": 34251200,
+      "type": "u32",
+      "confidence": 0.7,
+      "note": "0x020AA1C0. Bytes at 0x02005694 decode as ldr r0,[r4,#0x0C] at 0x02005694, adds r0,r0,#1 at 0x02005696, str r0,[r4,#0x0C] at 0x02005698, pop {r4,pc} at 0x0200569A; literal at 0x0200569C is 0x020AA1B4, and 0x020AA1B4+0x0C = 0x020AA1C0. Function name, start, and base-register ownership are not claimed here. Real snapshots read 7248405 -> 7258943 -> 7420198 -> 7427779; field-before/field-menu/save-screen read 1984/2073/2283. Resettable game-frame tag only; u32 wrap is inferred, not observed. NOT host capture_seq or input_seq. Evidence: /tmp/white-phase1-game-counters.json."
+    },
+    {
+      "name": "zone",
+      "address": 36016850,
+      "type": "u16",
+      "guardAddress": 35456952,
+      "guardEquals": 65,
+      "confidence": 0.7,
+      "note": "0x022592D2. Valid field samples read 319, 320, 397 and 398; current revisit pair reads 397 twice. Excluded captures also contain raw 34880 and 47748, so unguarded use is unsafe. guardAddress 0x021D07B8 is read as U8 by ReaderSpec: guardEquals 65 (0x41) admits only the low byte of raw 0xF841 and suppresses known battle/zero captures. This is a raw filter, not proof of screen or zone semantics; external pointer-chain validation is still required. Zone 320 and 398 display names remain unverified."
+    },
+    {
+      "name": "parent_zone",
+      "address": 36016852,
+      "type": "u16",
+      "guardAddress": 35456952,
+      "guardEquals": 65,
+      "confidence": 0.7,
+      "note": "0x022592D4. Valid reads include parent 319 with zones 319/320 and parent 397 with zones 397/398. Excluded captures contain raw parent 2132 and 0. The same U8 low-byte guard 0x41 suppresses known battle/zero captures but does not prove parent-zone semantics or a screen. External pointer-chain validation is required before input."
+    },
+    {
+      "name": "money",
+      "address": 35900876,
+      "type": "u32",
+      "confidence": 0.75,
+      "note": "0x0223CDCC. All 16 inventoried captures read 4612, including captures excluded from screen/pointer confirmation; this constant value does not fail closed. tools/gen5ram.py also records an earlier live value 4000 at this address on 2026-12-19. No observed money-changing transition proves change semantics."
+    },
+    {
+      "name": "party_count",
+      "address": 35867088,
+      "type": "u32",
+      "confidence": 0.7,
+      "note": "0x022349D0. Reads 2 in every inventoried capture, including excluded captures, so count-change semantics are unproven. Two 220-byte records at 0x022349D4 decrypt to Tepig and Lillipup; only species and record count are claimed invariant here, not levels/HP/PP/stats across different saves. PK5 decoding remains in tools/gen5ram.py."
+    },
+    {
+      "name": "battle_status_raw",
+      "address": 35456952,
+      "type": "u16",
+      "confidence": 0.7,
+      "note": "0x021D07B8. Raw values observed: 0xF841 in overworld/dialogue/field_menu/save samples, 0x2100 in battle_action/battle_message and excluded battle-active/battle-pointers samples, and 0 in excluded menu-a3/a-initial/a-loaded samples. 0x2101 is unobserved. No values map is supplied because this is not a screen ID. Full battle pointer chain, inactive root, and outcome must be validated externally; this raw value alone never proves battle state or outcome."
+    }
+  ],
+  "progress": [],
+  "notes": "SHALLOW HAND-WRITTEN EVIDENCE DRAFT, not a confirmed app typed reader. Observations built from real 4 MiB White IRAO RAM snapshots; candidate rejection also uses the cited C and disassembly evidence; no OCR/Vision or screenshot evidence. Decoded real kinds: overworld, dialogue, field_menu, save, battle_action, battle_message. Evidence: /tmp/white-phase1-historical-screens.json, /tmp/white-phase1-historical-screens-summary.json, /tmp/white-phase1-identity-matrix.json, /tmp/white-phase1-game-counters.json. Current phase0 revisit SHA-256: 4708ac72e924c5b832017f610db8c213bff3589629f08677a0cfc94841b99e68 and 84024af563635b199f7aaf8c7b52e44c731e778e9fbb8b3b122116d8cf608bb7. Contradicted and excluded: legacy facing 0x0225221C and legacy MESSAGE_TEXT 0x0225B044. Unproven and excluded: badges 0x0223CDD0 (zero only). No observation has a values map because none is a validated screen ID; ReaderVerifier treats values maps as screen claims. No validated screen observation exists, so keep this file out of app data/classpath readers: presence in an app readers directory marks the game TYPED. This repo-root evidence draft is not loaded by the running JAR. Invalid/transitional captures (menu-a3.bin, a-initial.bin, a-loaded.bin, battle-active.bin, battle-pointers.bin) are excluded from confirmation; only EventWork/screen pointer chains fail closed, while fixed raw observations can still return numbers. Screen candidate 0x0221513C is not accepted as a validated screen ID; within-screen stability and revisit behavior are untested. Per-capture proof in /tmp/white-phase1-heap-mode-proof.json records White gHeapManager at 0x02146974 -> records 0x022150C0 and candidate records+0x7C = record 7 offset 12 in 16-byte HeapRecord entries (allocCount/isExternal/pad). Values 0/2/6/44/9 are allocation state and can correlate with screens without proving a screen ID. Sources: /tmp/aletheia/src/game/arm9/gfl_heap.c, /tmp/white-phase1-screen-candidates.json, /tmp/white-phase1-mode-dis.txt, /tmp/white-phase1-heap-mode-proof.json. Unexpressible or unsafe here: UTF-16 name, PK5 details, multi-level Mmdl position/facing, pointer-chain screen classification, strbuf dialogue/menu entries, EventWork comparison, and full battle menus/outcomes; tools/gen5ram.py remains required. Server capture_seq/input_seq/pause/exactly-once receipts are still absent; this file does not mark Phase 1 passed or authorize input."
+}

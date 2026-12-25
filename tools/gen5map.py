@@ -21,6 +21,11 @@ import g5nav  # noqa: E402
 MAP_DIR = os.path.join(HERE, "maps")
 DIRS = {"up": (0, -1), "down": (0, 1), "left": (-1, 0), "right": (1, 0)}
 OPP = {"up": "down", "down": "up", "left": "right", "right": "left"}
+LEGACY_AUTOMATION_DISABLED = "LEGACY_AUTOMATION_DISABLED"
+
+
+def _legacy_disabled():
+    raise RuntimeError(LEGACY_AUTOMATION_DISABLED)
 
 
 def _path(zone):
@@ -36,6 +41,7 @@ def load(zone):
 
 
 def save(m):
+    _legacy_disabled()
     os.makedirs(MAP_DIR, exist_ok=True)
     with open(_path(m["zone"]), "w", encoding="utf-8") as f:
         json.dump(m, f)
@@ -67,6 +73,7 @@ def _route(start, goal, walk):
 
 def explore(max_tiles=400, verbose=True, max_seconds=35.0):
     """Grow the zone map around the player until fully known or out of time."""
+    _legacy_disabled()
     l = g5nav.loc()
     z = l["zone"]
     m = load(z)
@@ -150,8 +157,11 @@ def explore(max_tiles=400, verbose=True, max_seconds=35.0):
     return m
 
 
-def render(m=None, radius=14):
-    l = g5nav.loc()
+def render(m=None, radius=14, loc=None):
+    """Render offline around an explicit location; never read live RAM."""
+    if loc is None:
+        _legacy_disabled()
+    l = loc
     if m is None:
         m = load(l["zone"])
     walk = set(tuple(p) for p in m["walk"])
@@ -183,6 +193,7 @@ def render(m=None, radius=14):
 
 
 def note(x, y, label):
+    _legacy_disabled()
     z = g5nav.loc()["zone"]
     m = load(z)
     m.setdefault("notes", {})[f"{x},{y}"] = label
@@ -192,6 +203,7 @@ def note(x, y, label):
 
 def goto(x, y):
     """Walk to (x, y) over the known map; stops at first unknown tile."""
+    _legacy_disabled()
     l = g5nav.loc()
     z = l["zone"]
     m = load(z)
@@ -213,6 +225,7 @@ def goto(x, y):
 
 
 def main(argv=None):
+    raise SystemExit(LEGACY_AUTOMATION_DISABLED)
     p = argparse.ArgumentParser()
     sub = p.add_subparsers(dest="cmd", required=True)
     e = sub.add_parser("explore")

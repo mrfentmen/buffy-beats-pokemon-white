@@ -13,8 +13,12 @@ Zone -> matrix -> map chunk -> collision grid, using the same tables the game lo
                           "NG" no permission, "RD" 24-byte tiles
 
 Permission section: u16 width, u16 height, then w*h tiles.
-  WB/GC tile (8 B): inclination u16, distance u16, behavior u16, flags u16 -> blocked = flags & 1
-  RD tile (24 B): 20 unknown bytes, behavior u16, flags u16 -> blocked = flags & 1
+  WB/GC tile (8 B): inclination u16, distance u16, terrain u16 @+4, flags u16 @+6
+  RD tile (24 B): normals/heights (20 B), attr u32 @+20 (terrain low 16, flags high 16;
+    bit 31 is diagonalFlip and is not part of the 31-bit attr)
+  For both formats, reconstruct attr from the terrain/flags halves. Matching MAP_ATTR_IsBlocked,
+  blocked = (attr == 0xFFFFFFFF) or (terrain == 0xFF) or (flags & 1).
+  Unknown formats return no permission evidence.
 
 World coords: overworld zones sit in a matrix cell (cell_x*32, cell_z*32) and the zone's
 local tile is world - origin (so local = world % 32 inside the cell).  Interiors use
@@ -138,12 +142,15 @@ class GameData:
 
     def __init__(self, rom_path=ROM_PATH):
         rom = _Rom(rom_path)
-        self.headers = narc(rom.file(FILE_HEADERS))[0]
-        self.matrices = narc(rom.file(FILE_MATRICES))
-        self.chunks = narc(rom.file(FILE_MAPS))
-        self.zone_events = narc(rom.file(rom.path("a/1/2/5")))
-        self.n_zones = len(self.headers) // HEADER_SIZE
-        self._perm_cache = {}
+        try:
+            self.headers = narc(rom.file(FILE_HEADERS))[0]
+            self.matrices = narc(rom.file(FILE_MATRICES))
+            self.chunks = narc(rom.file(FILE_MAPS))
+            self.zone_events = narc(rom.file(rom.path("a/1/2/5")))
+            self.n_zones = len(self.headers) // HEADER_SIZE
+            self._perm_cache = {}
+        finally:
+            rom.f.close()
 
     # --- tables ------------------------------------------------------------
     def header(self, zone):
@@ -175,23 +182,28 @@ class GameData:
         return {"id": mi, "fmt": fmt, "w": w, "h": h, "cells": cells, "zones": zones}
 
     def permissions(self, chunk):
-        """[{'w', 'h', 'blocked': bytearray}] for a map container (may be empty)."""
+        """[{'w', 'h', 'blocked', 'terrain'}]; no evidence for unknown formats."""
         if chunk in self._perm_cache:
             return self._perm_cache[chunk]
         b = self.chunks[chunk]
         sig, nsec = b[:2], _u16(b, 2)
         out = []
         if nsec >= 3 and sig in (b"WB", b"GC", b"RD"):
-            tsize, foff = (24, 22) if sig == b"RD" else (8, 6)
+            tsize, terrain_off, flags_off = (24, 20, 22) if sig == b"RD" else (8, 4, 6)
             for k in range(nsec - 2):
                 off = _u32(b, 8 + 4 * k)
                 w, h = _u16(b, off), _u16(b, off + 2)
                 base = off + 4
                 blocked = bytearray(w * h)
+                terrain = [0] * (w * h)
                 for i in range(w * h):
-                    if _u16(b, base + i * tsize + foff) & 1:
+                    tile = base + i * tsize
+                    terrain[i] = _u16(b, tile + terrain_off)
+                    flags = _u16(b, tile + flags_off)
+                    attr = terrain[i] | (flags << 16)
+                    if attr == 0xFFFFFFFF or terrain[i] == 0xFF or flags & 1:
                         blocked[i] = 1
-                out.append({"w": w, "h": h, "blocked": blocked})
+                out.append({"w": w, "h": h, "blocked": blocked, "terrain": terrain})
         self._perm_cache[chunk] = out
         return out
 
@@ -249,6 +261,20 @@ class GameData:
                 "w": w, "h": h,
             })
         return {"warps": warps, "npcs": nc, "interactables": ic, "triggers": tc}
+
+    def interactables(self, zone):
+        """Signs/hidden items (20 B): script, type, dir, posType, x/z/y."""
+        ev = self.zone_events[zone]
+        out = []
+        for i in range(ev[4]):
+            script, kind, direction, pos_type, x, z, y = struct.unpack_from(
+                "<HHHHiii", ev, 8 + i * 20)
+            out.append({
+                "id": "bg:%d" % i, "script_id": script, "type": kind,
+                "dir": direction, "pos_type": pos_type,
+                "x": x, "y": z, "height": y,
+            })
+        return out
 
     def blocked(self, zone, x, y):
         """True when the ROM permission grid says the tile blocks walking."""
@@ -329,6 +355,11 @@ def npc_positions(zone):
         x, y = struct.unpack_from("<HH", ev, base + i * 36 + 28)
         out.append((x, y))
     return out
+
+
+def interactables(zone):
+    """Sign/hidden-item records for one zone."""
+    return load().interactables(zone)
 
 
 def blocked(zone, x, y):
